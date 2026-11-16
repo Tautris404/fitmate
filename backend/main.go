@@ -60,7 +60,7 @@ func main() {
 	reviewsHandler := handlers.NewReviewsHandler(reviewsService)
 
 	mux := http.NewServeMux()
-	routes.RegisterAuthRoutes(mux, authHandler, authMiddleware)
+	routes.RegisterAuthRoutes(mux, authHandler)
 	routes.RegisterUsersRoutes(mux, usersHandler, authMiddleware)
 	routes.RegisterAthletesRoutes(mux, athletesHandler, authMiddleware)
 	routes.RegisterSwipesRoutes(mux, swipesHandler, authMiddleware)

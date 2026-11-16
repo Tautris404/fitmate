@@ -137,6 +137,66 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func readRefreshToken(w http.ResponseWriter, r *http.Request, invalidDataMessage string) (string, bool) {
+	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("Pragma", "no-cache")
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+	body, err := io.ReadAll(r.Body)
+	if err != nil {
+		var sizeErr *http.MaxBytesError
+		if errors.As(err, &sizeErr) {
+			http.Error(w, messageRequestTooLarge, http.StatusRequestEntityTooLarge)
+		} else {
+			http.Error(w, invalidDataMessage, http.StatusBadRequest)
+		}
+		return "", false
+	}
+	var req models.RefreshRequest
+	if err := json.Unmarshal(body, &req); err != nil {
+		http.Error(w, invalidDataMessage, jsonErrorStatus(err))
+		return "", false
+	}
+	return req.RefreshToken, true
+}
+
+func (h *AuthHandler) Refresh(w http.ResponseWriter, r *http.Request) {
+	token, ok := readRefreshToken(w, r, messageInvalidRefreshData)
+	if !ok {
+		return
+	}
+	result, err := h.authService.Refresh(r.Context(), token)
+	if err != nil {
+		if errors.Is(err, services.ErrInvalidRefreshToken) {
+			http.Error(w, err.Error(), http.StatusUnauthorized)
+		} else {
+			log.Printf(logRefreshServiceFailed, err)
+			http.Error(w, messageInternalServerError, http.StatusInternalServerError)
+		}
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(result); err != nil {
+		log.Printf(logRefreshEncodeFailed, err)
+	}
+}
+
+func (h *AuthHandler) Logout(w http.ResponseWriter, r *http.Request) {
+	token, ok := readRefreshToken(w, r, messageInvalidLogoutData)
+	if !ok {
+		return
+	}
+	if err := h.authService.Logout(r.Context(), token); err != nil {
+		if errors.Is(err, services.ErrInvalidRefreshToken) {
+			http.Error(w, err.Error(), http.StatusUnauthorized)
+		} else {
+			log.Printf(logLogoutServiceFailed, err)
+			http.Error(w, messageInternalServerError, http.StatusInternalServerError)
+		}
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
 func isLoginValidationError(err error) bool {
 	return errors.Is(err, services.ErrEmailEmpty) ||
 		errors.Is(err, services.ErrEmailTooLong) ||

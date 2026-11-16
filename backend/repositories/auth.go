@@ -181,48 +181,35 @@ func (r *AuthRepository) GetUserByEmail(ctx context.Context, email string) (mode
 	return user, nil
 }
 
-func (r *AuthRepository) CreateAuthSession(
-	ctx context.Context,
-	userID uint,
-	tokenHash string,
-	sessionExpiresAt time.Time,
-	refreshExpiresAt time.Time,
-) (int64, error) {
-	if refreshExpiresAt.After(sessionExpiresAt) {
-		refreshExpiresAt = sessionExpiresAt
-	}
+func (r *AuthRepository) CreateRefreshToken(ctx context.Context, userID uint, tokenHash string, expiresAt time.Time) error {
+	_, err := r.db.Exec(ctx, `INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
+		VALUES ($1, $2, $3)`, userID, tokenHash, expiresAt)
+	return err
+}
 
-	tx, err := r.db.Begin(ctx)
+func (r *AuthRepository) GetRefreshToken(ctx context.Context, tokenHash string) (models.AuthUser, time.Time, error) {
+	var user models.AuthUser
+	var expiresAt time.Time
+	err := r.db.QueryRow(ctx, `SELECT u.id, u.role_id, t.expires_at
+		FROM refresh_tokens t JOIN users u ON u.id = t.user_id
+		WHERE t.token_hash = $1 AND t.expires_at > NOW()`, tokenHash).
+		Scan(&user.ID, &user.RoleID, &expiresAt)
+	return user, expiresAt, err
+}
+
+func (r *AuthRepository) RotateRefreshToken(ctx context.Context, oldHash, newHash string) error {
+	result, err := r.db.Exec(ctx, `UPDATE refresh_tokens SET token_hash = $2
+		WHERE token_hash = $1 AND expires_at > NOW()`, oldHash, newHash)
 	if err != nil {
-		return 0, err
+		return err
 	}
-	defer tx.Rollback(ctx)
+	if result.RowsAffected() != 1 {
+		return pgx.ErrNoRows
+	}
+	return nil
+}
 
-	var sessionID int64
-	err = tx.QueryRow(ctx, `
-		INSERT INTO auth_sessions (user_id, expires_at)
-		VALUES ($1, $2)
-		RETURNING id`,
-		userID,
-		sessionExpiresAt,
-	).Scan(&sessionID)
-	if err != nil {
-		return 0, err
-	}
-
-	_, err = tx.Exec(ctx, `
-		INSERT INTO refresh_tokens (session_id, token_hash, expires_at)
-		VALUES ($1, $2, $3)`,
-		sessionID,
-		tokenHash,
-		refreshExpiresAt,
-	)
-	if err != nil {
-		return 0, err
-	}
-
-	if err := tx.Commit(ctx); err != nil {
-		return 0, err
-	}
-	return sessionID, nil
+func (r *AuthRepository) DeleteRefreshToken(ctx context.Context, tokenHash string) error {
+	_, err := r.db.Exec(ctx, `DELETE FROM refresh_tokens WHERE token_hash = $1`, tokenHash)
+	return err
 }

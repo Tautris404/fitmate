@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"encoding/base64"
 	"errors"
 	"fitmate/backend/models"
 	"fitmate/backend/repositories"
@@ -399,22 +400,22 @@ func validateTrainerSpecializations(ctx context.Context, authRepository *reposit
 	return nil
 }
 
-func (s *AuthService) Login(ctx context.Context, loginRequest *models.LoginRequest) (models.LoginResponse, error) {
+func (s *AuthService) Login(ctx context.Context, loginRequest *models.LoginRequest) (models.TokenResponse, error) {
 	loginRequest.Email = strings.TrimSpace(loginRequest.Email)
 
 	if err := s.validateEmailForLogin(ctx, loginRequest.Email); err != nil {
-		return models.LoginResponse{}, err
+		return models.TokenResponse{}, err
 	}
 	if err := validatePassword(loginRequest.Password); err != nil {
-		return models.LoginResponse{}, err
+		return models.TokenResponse{}, err
 	}
 
 	user, err := s.authenticateLoginUser(ctx, loginRequest.Email, loginRequest.Password)
 	if err != nil {
-		return models.LoginResponse{}, err
+		return models.TokenResponse{}, err
 	}
 
-	return s.createLoginSession(ctx, user)
+	return s.createLoginTokens(ctx, user)
 }
 
 func (s *AuthService) authenticateLoginUser(ctx context.Context, email, password string) (models.AuthUser, error) {
@@ -439,58 +440,98 @@ func (s *AuthService) authenticateLoginUser(ctx context.Context, email, password
 	return user, nil
 }
 
-func (s *AuthService) createLoginSession(ctx context.Context, user models.AuthUser) (models.LoginResponse, error) {
+func tokenTTLs() (time.Duration, time.Duration, error) {
 	accessTTL, err := time.ParseDuration(os.Getenv("ACCESS_TOKEN_TTL"))
 	if err != nil || accessTTL <= 0 {
-		return models.LoginResponse{}, ErrLoginFailed
+		return 0, 0, ErrTokenGenerationFailed
 	}
-
 	refreshTTL, err := time.ParseDuration(os.Getenv("REFRESH_TOKEN_TTL"))
-	if err != nil || refreshTTL <= 0 {
-		return models.LoginResponse{}, ErrLoginFailed
+	if err != nil || refreshTTL <= 0 || accessTTL > refreshTTL {
+		return 0, 0, ErrTokenGenerationFailed
 	}
+	return accessTTL, refreshTTL, nil
+}
 
-	sessionTTL, err := time.ParseDuration(os.Getenv("SESSION_TTL"))
-	if err != nil || sessionTTL <= 0 {
-		return models.LoginResponse{}, ErrLoginFailed
+func issueTokens(user models.AuthUser, accessTTL time.Duration, refreshExpiresAt time.Time) (models.TokenResponse, error) {
+	accessExpiresAt := time.Now().Add(accessTTL)
+	if accessExpiresAt.After(refreshExpiresAt) {
+		accessExpiresAt = refreshExpiresAt
 	}
-
-	if accessTTL > refreshTTL || refreshTTL > sessionTTL {
-		return models.LoginResponse{}, ErrLoginFailed
-	}
-
-	now := time.Now()
-	accessExpiresAt := now.Add(accessTTL)
-	refreshExpiresAt := now.Add(refreshTTL)
-	sessionExpiresAt := now.Add(sessionTTL)
-
 	accessToken, err := createAccessToken(user, accessExpiresAt)
 	if err != nil {
-		return models.LoginResponse{}, err
+		return models.TokenResponse{}, err
 	}
-
 	refreshToken, err := createRefreshToken()
 	if err != nil {
-		return models.LoginResponse{}, err
+		return models.TokenResponse{}, err
 	}
-
-	_, err = s.authRepository.CreateAuthSession(
-		ctx,
-		user.ID,
-		hashRefreshToken(refreshToken),
-		sessionExpiresAt,
-		refreshExpiresAt,
-	)
-	if err != nil {
-		return models.LoginResponse{}, ErrLoginFailed
-	}
-
-	return models.LoginResponse{
-		AccessToken:      accessToken,
-		AccessExpiresAt:  accessExpiresAt,
-		RefreshToken:     refreshToken,
-		RefreshExpiresAt: refreshExpiresAt,
+	return models.TokenResponse{
+		AccessToken:  accessToken,
+		RefreshToken: refreshToken,
 	}, nil
+}
+
+func (s *AuthService) createLoginTokens(ctx context.Context, user models.AuthUser) (models.TokenResponse, error) {
+	accessTTL, refreshTTL, err := tokenTTLs()
+	if err != nil {
+		return models.TokenResponse{}, err
+	}
+	refreshExpiresAt := time.Now().Add(refreshTTL)
+	result, err := issueTokens(user, accessTTL, refreshExpiresAt)
+	if err != nil {
+		return models.TokenResponse{}, err
+	}
+	if err := s.authRepository.CreateRefreshToken(ctx, user.ID, hashRefreshToken(result.RefreshToken), refreshExpiresAt); err != nil {
+		return models.TokenResponse{}, ErrLoginFailed
+	}
+	return result, nil
+}
+
+func validateRefreshToken(token string) error {
+	data, err := base64.RawURLEncoding.Strict().DecodeString(token)
+	if err != nil || len(data) != 32 {
+		return ErrInvalidRefreshToken
+	}
+	return nil
+}
+
+func (s *AuthService) Refresh(ctx context.Context, token string) (models.TokenResponse, error) {
+	if err := validateRefreshToken(token); err != nil {
+		return models.TokenResponse{}, err
+	}
+	oldHash := hashRefreshToken(token)
+	user, expiresAt, err := s.authRepository.GetRefreshToken(ctx, oldHash)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return models.TokenResponse{}, ErrInvalidRefreshToken
+	}
+	if err != nil {
+		return models.TokenResponse{}, ErrRefreshFailed
+	}
+	accessTTL, _, err := tokenTTLs()
+	if err != nil {
+		return models.TokenResponse{}, err
+	}
+	result, err := issueTokens(user, accessTTL, expiresAt)
+	if err != nil {
+		return models.TokenResponse{}, err
+	}
+	if err := s.authRepository.RotateRefreshToken(ctx, oldHash, hashRefreshToken(result.RefreshToken)); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return models.TokenResponse{}, ErrInvalidRefreshToken
+		}
+		return models.TokenResponse{}, ErrRefreshFailed
+	}
+	return result, nil
+}
+
+func (s *AuthService) Logout(ctx context.Context, token string) error {
+	if err := validateRefreshToken(token); err != nil {
+		return err
+	}
+	if err := s.authRepository.DeleteRefreshToken(ctx, hashRefreshToken(token)); err != nil {
+		return ErrLogoutFailed
+	}
+	return nil
 }
 
 func (s *AuthService) validateEmailForLogin(ctx context.Context, email string) error {

@@ -3,6 +3,9 @@ package services
 import "errors"
 
 var (
+	ErrLogoutFailed                    = errors.New("failed to log out")
+	ErrInvalidRefreshToken             = errors.New("invalid or expired refresh token")
+	ErrRefreshFailed                   = errors.New("failed to refresh tokens")
 	ErrPreferredAgeRangeInvalid        = errors.New("invalid preferred age range")
 	ErrPreferredGenderInvalid          = errors.New("invalid preferred gender")
 	ErrPreferredExperienceRangeInvalid = errors.New("invalid preferred experience range")

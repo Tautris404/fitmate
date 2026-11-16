@@ -35,7 +35,6 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       ACCESS_TOKEN_TTL: ${ACCESS_TOKEN_TTL:-15m}
       REFRESH_TOKEN_TTL: ${REFRESH_TOKEN_TTL:-168h}
-      SESSION_TTL: ${SESSION_TTL:-720h}
 
     ports:
       - "${API_PORT}:8080"

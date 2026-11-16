@@ -38,8 +38,12 @@
         "type": "text/javascript",
         "exec": [
           "pm.test(\"Content-Type matches the response\", () => {",
-          "  const expected = pm.response.code >= 400 ? \"text/plain\" : \"application/json\";",
-          "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(expected);",
+          "  if (pm.response.code === 204) {",
+          "    pm.expect(pm.response.text()).to.eql(\"\");",
+          "  } else {",
+          "    const expected = pm.response.code >= 400 ? \"text/plain\" : \"application/json\";",
+          "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(expected);",
+          "  }",
           "});"
         ]
       }
@@ -76,6 +80,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "for (const key of [\"administrator_refresh_token\", \"first_athlete_refresh_token\", \"second_athlete_refresh_token\", \"trainer_refresh_token\", \"auth_previous_refresh_token\"]) {",
+              "  pm.collectionVariables.unset(key);",
+              "}",
               "for (const key of [\"administrator_access_token\", \"trainer_access_token\", \"trainer_id\", \"first_athlete_access_token\", \"first_athlete_id\", \"second_athlete_access_token\", \"second_athlete_id\", \"test_gym_id\", \"test_review_id\", \"uploaded_image_id\", \"initial_user_count\", \"athletes_seed\", \"first_page_athlete_ids\", \"administrator_id\", \"first_athlete_expected_profile\", \"second_athlete_expected_profile\", \"first_athlete_original_image_id\", \"second_athlete_original_image_id\", \"expected_gym\", \"athletes_next_after_id\", \"trainer_reviews\", \"first_page_trainer_ids\", \"gym_trainer_total\", \"initial_trainer_reviews\"]) {",
               "  pm.collectionVariables.unset(key);",
               "}",
@@ -97,21 +104,26 @@
               "  const claims = JSON.parse(require(\"buffer\").Buffer.from(data.access_token.split(\".\")[1], \"base64\").toString());",
               "  const previousId = pm.collectionVariables.get(\"administrator_id\");",
               "  pm.collectionVariables.set(\"administrator_access_token\", data.access_token);",
+              "  pm.collectionVariables.set(\"administrator_refresh_token\", data.refresh_token);",
               "  pm.collectionVariables.set(\"administrator_id\", Number(claims.sub));",
-              "  pm.test(\"Tokens and expiry are valid\", () => {",
+              "  pm.test(\"Token response and JWT expiry are valid\", () => {",
               "    pm.expect(data.access_token).to.be.a(\"string\").that.is.not.empty;",
               "    pm.expect(data.refresh_token).to.be.a(\"string\").that.is.not.empty;",
+              "    pm.expect(data).to.have.all.keys(\"access_token\", \"refresh_token\");",
+              "    pm.expect(data.refresh_token).to.match(/^[A-Za-z0-9_-]{43}$/);",
               "    pm.expect(data.access_token).not.to.eql(data.refresh_token);",
               "    pm.expect(claims.exp * 1000).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.access_expires_at)).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.refresh_expires_at)).to.be.above(Date.parse(data.access_expires_at));",
               "  });",
               "  pm.test(\"Logged in as the expected user and role\", () => {",
               "    pm.expect(Number(claims.sub)).to.be.above(0);",
               "    pm.expect(claims.role_id).to.eql(3);",
               "    if (previousId) pm.expect(Number(claims.sub)).to.eql(Number(previousId));",
               "  });",
-              "}"
+              "}",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
             ]
           }
         }
@@ -153,21 +165,26 @@
               "  const claims = JSON.parse(require(\"buffer\").Buffer.from(data.access_token.split(\".\")[1], \"base64\").toString());",
               "  const previousId = pm.collectionVariables.get(\"trainer_id\");",
               "  pm.collectionVariables.set(\"trainer_access_token\", data.access_token);",
+              "  pm.collectionVariables.set(\"trainer_refresh_token\", data.refresh_token);",
               "  pm.collectionVariables.set(\"trainer_id\", Number(claims.sub));",
-              "  pm.test(\"Tokens and expiry are valid\", () => {",
+              "  pm.test(\"Token response and JWT expiry are valid\", () => {",
               "    pm.expect(data.access_token).to.be.a(\"string\").that.is.not.empty;",
               "    pm.expect(data.refresh_token).to.be.a(\"string\").that.is.not.empty;",
+              "    pm.expect(data).to.have.all.keys(\"access_token\", \"refresh_token\");",
+              "    pm.expect(data.refresh_token).to.match(/^[A-Za-z0-9_-]{43}$/);",
               "    pm.expect(data.access_token).not.to.eql(data.refresh_token);",
               "    pm.expect(claims.exp * 1000).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.access_expires_at)).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.refresh_expires_at)).to.be.above(Date.parse(data.access_expires_at));",
               "  });",
               "  pm.test(\"Logged in as the expected user and role\", () => {",
               "    pm.expect(Number(claims.sub)).to.be.above(0);",
               "    pm.expect(claims.role_id).to.eql(2);",
               "    if (previousId) pm.expect(Number(claims.sub)).to.eql(Number(previousId));",
               "  });",
-              "}"
+              "}",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
             ]
           }
         }
@@ -316,21 +333,26 @@
               "  const claims = JSON.parse(require(\"buffer\").Buffer.from(data.access_token.split(\".\")[1], \"base64\").toString());",
               "  const previousId = pm.collectionVariables.get(\"first_athlete_id\");",
               "  pm.collectionVariables.set(\"first_athlete_access_token\", data.access_token);",
+              "  pm.collectionVariables.set(\"first_athlete_refresh_token\", data.refresh_token);",
               "  pm.collectionVariables.set(\"first_athlete_id\", Number(claims.sub));",
-              "  pm.test(\"Tokens and expiry are valid\", () => {",
+              "  pm.test(\"Token response and JWT expiry are valid\", () => {",
               "    pm.expect(data.access_token).to.be.a(\"string\").that.is.not.empty;",
               "    pm.expect(data.refresh_token).to.be.a(\"string\").that.is.not.empty;",
+              "    pm.expect(data).to.have.all.keys(\"access_token\", \"refresh_token\");",
+              "    pm.expect(data.refresh_token).to.match(/^[A-Za-z0-9_-]{43}$/);",
               "    pm.expect(data.access_token).not.to.eql(data.refresh_token);",
               "    pm.expect(claims.exp * 1000).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.access_expires_at)).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.refresh_expires_at)).to.be.above(Date.parse(data.access_expires_at));",
               "  });",
               "  pm.test(\"Logged in as the expected user and role\", () => {",
               "    pm.expect(Number(claims.sub)).to.be.above(0);",
               "    pm.expect(claims.role_id).to.eql(1);",
               "    if (previousId) pm.expect(Number(claims.sub)).to.eql(Number(previousId));",
               "  });",
-              "}"
+              "}",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
             ]
           }
         }
@@ -810,21 +832,26 @@
               "  const claims = JSON.parse(require(\"buffer\").Buffer.from(data.access_token.split(\".\")[1], \"base64\").toString());",
               "  const previousId = pm.collectionVariables.get(\"second_athlete_id\");",
               "  pm.collectionVariables.set(\"second_athlete_access_token\", data.access_token);",
+              "  pm.collectionVariables.set(\"second_athlete_refresh_token\", data.refresh_token);",
               "  pm.collectionVariables.set(\"second_athlete_id\", Number(claims.sub));",
-              "  pm.test(\"Tokens and expiry are valid\", () => {",
+              "  pm.test(\"Token response and JWT expiry are valid\", () => {",
               "    pm.expect(data.access_token).to.be.a(\"string\").that.is.not.empty;",
               "    pm.expect(data.refresh_token).to.be.a(\"string\").that.is.not.empty;",
+              "    pm.expect(data).to.have.all.keys(\"access_token\", \"refresh_token\");",
+              "    pm.expect(data.refresh_token).to.match(/^[A-Za-z0-9_-]{43}$/);",
               "    pm.expect(data.access_token).not.to.eql(data.refresh_token);",
               "    pm.expect(claims.exp * 1000).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.access_expires_at)).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.refresh_expires_at)).to.be.above(Date.parse(data.access_expires_at));",
               "  });",
               "  pm.test(\"Logged in as the expected user and role\", () => {",
               "    pm.expect(Number(claims.sub)).to.be.above(0);",
               "    pm.expect(claims.role_id).to.eql(1);",
               "    if (previousId) pm.expect(Number(claims.sub)).to.eql(Number(previousId));",
               "  });",
-              "}"
+              "}",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
             ]
           }
         }
@@ -1042,21 +1069,26 @@
               "  const claims = JSON.parse(require(\"buffer\").Buffer.from(data.access_token.split(\".\")[1], \"base64\").toString());",
               "  const previousId = pm.collectionVariables.get(\"second_athlete_id\");",
               "  pm.collectionVariables.set(\"second_athlete_access_token\", data.access_token);",
+              "  pm.collectionVariables.set(\"second_athlete_refresh_token\", data.refresh_token);",
               "  pm.collectionVariables.set(\"second_athlete_id\", Number(claims.sub));",
-              "  pm.test(\"Tokens and expiry are valid\", () => {",
+              "  pm.test(\"Token response and JWT expiry are valid\", () => {",
               "    pm.expect(data.access_token).to.be.a(\"string\").that.is.not.empty;",
               "    pm.expect(data.refresh_token).to.be.a(\"string\").that.is.not.empty;",
+              "    pm.expect(data).to.have.all.keys(\"access_token\", \"refresh_token\");",
+              "    pm.expect(data.refresh_token).to.match(/^[A-Za-z0-9_-]{43}$/);",
               "    pm.expect(data.access_token).not.to.eql(data.refresh_token);",
               "    pm.expect(claims.exp * 1000).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.access_expires_at)).to.be.above(Date.now());",
-              "    pm.expect(Date.parse(data.refresh_expires_at)).to.be.above(Date.parse(data.access_expires_at));",
               "  });",
               "  pm.test(\"Logged in as the expected user and role\", () => {",
               "    pm.expect(Number(claims.sub)).to.be.above(0);",
               "    pm.expect(claims.role_id).to.eql(1);",
               "    if (previousId) pm.expect(Number(claims.sub)).to.eql(Number(previousId));",
               "  });",
-              "}"
+              "}",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
             ]
           }
         }
@@ -2712,6 +2744,987 @@
               "    pm.expect(data.users.map(x => x.id)).not.to.include(Number(pm.collectionVariables.get(\"second_athlete_id\")));",
               "  });",
               "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "56 - Refresh administrator without an access JWT: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{administrator_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"auth_previous_refresh_token\", pm.collectionVariables.get(\"administrator_refresh_token\"));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json();",
+              "  const claims = JSON.parse(require(\"buffer\").Buffer.from(data.access_token.split(\".\")[1], \"base64\").toString());",
+              "  pm.test(\"Refresh returns replacement tokens and the same identity\", () => {",
+              "    pm.expect(data).to.have.all.keys(\"access_token\", \"refresh_token\");",
+              "    pm.expect(data.access_token).to.be.a(\"string\").that.is.not.empty;",
+              "    pm.expect(data.refresh_token).to.match(/^[A-Za-z0-9_-]{43}$/);",
+              "    pm.expect(data.refresh_token).not.to.eql(pm.collectionVariables.get(\"auth_previous_refresh_token\"));",
+              "    pm.expect(Number(claims.sub)).to.eql(Number(pm.collectionVariables.get(\"administrator_id\")));",
+              "    pm.expect(claims.role_id).to.eql(3);",
+              "    pm.expect(claims.exp * 1000).to.be.above(Date.now());",
+              "  });",
+              "  pm.collectionVariables.set(\"administrator_access_token\", data.access_token);",
+              "  pm.collectionVariables.set(\"administrator_refresh_token\", data.refresh_token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "57 - Reject previously consumed refresh token: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{auth_previous_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "58 - Refresh again using the replacement token: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{administrator_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"auth_previous_refresh_token\", pm.collectionVariables.get(\"administrator_refresh_token\"));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json();",
+              "  const claims = JSON.parse(require(\"buffer\").Buffer.from(data.access_token.split(\".\")[1], \"base64\").toString());",
+              "  pm.test(\"Refresh returns replacement tokens and the same identity\", () => {",
+              "    pm.expect(data).to.have.all.keys(\"access_token\", \"refresh_token\");",
+              "    pm.expect(data.access_token).to.be.a(\"string\").that.is.not.empty;",
+              "    pm.expect(data.refresh_token).to.match(/^[A-Za-z0-9_-]{43}$/);",
+              "    pm.expect(data.refresh_token).not.to.eql(pm.collectionVariables.get(\"auth_previous_refresh_token\"));",
+              "    pm.expect(Number(claims.sub)).to.eql(Number(pm.collectionVariables.get(\"administrator_id\")));",
+              "    pm.expect(claims.role_id).to.eql(3);",
+              "    pm.expect(claims.exp * 1000).to.be.above(Date.now());",
+              "  });",
+              "  pm.collectionVariables.set(\"administrator_access_token\", data.access_token);",
+              "  pm.collectionVariables.set(\"administrator_refresh_token\", data.refresh_token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "59 - Reject second consumed refresh token: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{auth_previous_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "60 - Log out administrator: /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/logout",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{administrator_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "61 - Repeat logout successfully: /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/logout",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{administrator_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "62 - Reject refresh after logout: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{administrator_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "63 - Other user can still refresh after administrator logout: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{trainer_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"auth_previous_refresh_token\", pm.collectionVariables.get(\"trainer_refresh_token\"));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json();",
+              "  const claims = JSON.parse(require(\"buffer\").Buffer.from(data.access_token.split(\".\")[1], \"base64\").toString());",
+              "  pm.test(\"Refresh returns replacement tokens and the same identity\", () => {",
+              "    pm.expect(data).to.have.all.keys(\"access_token\", \"refresh_token\");",
+              "    pm.expect(data.access_token).to.be.a(\"string\").that.is.not.empty;",
+              "    pm.expect(data.refresh_token).to.match(/^[A-Za-z0-9_-]{43}$/);",
+              "    pm.expect(data.refresh_token).not.to.eql(pm.collectionVariables.get(\"auth_previous_refresh_token\"));",
+              "    pm.expect(Number(claims.sub)).to.eql(Number(pm.collectionVariables.get(\"trainer_id\")));",
+              "    pm.expect(claims.role_id).to.eql(2);",
+              "    pm.expect(claims.exp * 1000).to.be.above(Date.now());",
+              "  });",
+              "  pm.collectionVariables.set(\"trainer_access_token\", data.access_token);",
+              "  pm.collectionVariables.set(\"trainer_refresh_token\", data.refresh_token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "64 - Access JWT still works after logout: /users",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/users?limit=1",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{administrator_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Access JWT remains valid until expiry\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "65 - Log out trainer after auth checks: /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/logout",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{trainer_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "66 - Deleted athlete cannot refresh: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{first_athlete_refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "67 - Missing token: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "68 - Empty token: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "69 - Malformed token: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"invalid\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "70 - Unknown well-formed token: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "71 - Invalid JSON: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "72 - Wrong token type: /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/refresh",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": 123\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "73 - Missing token: /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/logout",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "74 - Empty token: /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/logout",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "75 - Malformed token: /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/logout",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"invalid\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "76 - Unknown well-formed token: /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/logout",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "77 - Invalid JSON: /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/logout",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "78 - Wrong token type: /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/logout",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": 123\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Token responses are not cached\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\");",
+              "  pm.expect(pm.response.headers.get(\"Pragma\")).to.eql(\"no-cache\");",
+              "});"
             ]
           }
         }
