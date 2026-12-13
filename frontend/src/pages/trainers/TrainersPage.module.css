@@ -1,0 +1,115 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 40px 64px;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.heading h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.gymSelect {
+  width: min(100%, 360px);
+}
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid[aria-busy='true'] {
+  opacity: 0.65;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+/* The review button takes the free width; Like has a fixed width that fits both "Like" and
+   "Liked", so it does not change size when liked. */
+.buttons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 8px;
+}
+.buttons button {
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+/* A like cannot be undone: the button stays in its "liked" look instead of the faded disabled look. */
+.buttons .liked:disabled {
+  opacity: 1;
+  border-color: var(--primary);
+  background: var(--lavender);
+  color: var(--primary);
+}
+
+/* Rating line on the card: opens the trainer's reviews. */
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.rating:hover {
+  text-decoration-color: currentColor;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-block: 24px 40px;
+  }
+  .heading h1 {
+    font-size: 26px;
+  }
+  .gymSelect {
+    width: 100%;
+  }
+  /* On phones the two buttons share the width equally. */
+  .buttons {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -44,12 +44,39 @@ func (r *AthletesRepository) GetAthletes(ctx context.Context, userID uint, filte
 			FROM athlete_data athlete
 			WHERE athlete.age BETWEEN @min_age AND @max_age
 				AND athlete.experience_years BETWEEN @min_experience AND @max_experience
-				AND (@preferred_gender::text = 'visi' OR athlete.gender = @preferred_gender)
+				AND (@preferred_gender::text = 'all' OR athlete.gender = @preferred_gender)
 				AND NOT EXISTS (
 					SELECT 1
 					FROM swipes
 					WHERE swiper_user_id = @user_id
 						AND target_user_id = athlete.id
+				)
+				-- Gyms: with no gyms selected the swiper sees every gym;
+				-- otherwise only athletes who share at least one gym.
+				AND (
+					NOT EXISTS (SELECT 1 FROM user_gyms WHERE user_id = @user_id)
+					OR EXISTS (
+						SELECT 1
+						FROM user_gyms mine
+						JOIN user_gyms theirs ON theirs.gym_id = mine.gym_id
+						WHERE mine.user_id = @user_id
+							AND theirs.user_id = athlete.id
+					)
+				)
+				-- Workout times: with none set the swiper sees everyone; otherwise only
+				-- athletes with a time on the same day that overlaps one of the swiper's.
+				AND (
+					NOT EXISTS (SELECT 1 FROM user_preferred_workout_times WHERE user_id = @user_id)
+					OR EXISTS (
+						SELECT 1
+						FROM user_preferred_workout_times mine
+						JOIN user_preferred_workout_times theirs
+							ON theirs.day_of_week = mine.day_of_week
+							AND theirs.start_time < mine.end_time
+							AND mine.start_time < theirs.end_time
+						WHERE mine.user_id = @user_id
+							AND theirs.user_id = athlete.id
+					)
 				)
 		), selected_athletes AS (
 			SELECT *

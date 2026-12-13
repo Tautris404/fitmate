@@ -28,7 +28,8 @@ func (h *ReviewsHandler) GetReviewByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	review, err := h.reviewsService.GetReviewByID(r.Context(), uint(reviewID))
+	viewerID, _ := middleware.UserIDFromContext(r.Context())
+	review, err := h.reviewsService.GetReviewByID(r.Context(), uint(reviewID), viewerID)
 	if err != nil {
 		switch {
 		case errors.Is(err, services.ErrReviewNotFound):

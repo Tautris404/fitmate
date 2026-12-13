@@ -1,0 +1,219 @@
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.inner {
+  min-height: calc(var(--header-height) - 1px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  color: white;
+  background: var(--primary);
+}
+.dot {
+  color: var(--primary);
+  margin-left: -10px;
+}
+.nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.links {
+  display: flex;
+  flex: 1;
+  justify-content: flex-start;
+  gap: 4px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.profileLink { justify-content: center; }
+.link,
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-height);
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.link {
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.link:hover,
+.link.active {
+  color: var(--primary);
+  background: var(--lavender);
+}
+.linkIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.linkArrow {
+  display: none;
+}
+.button {
+  justify-content: center;
+  cursor: pointer;
+}
+.signUp {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+.signUp:hover,
+.signUp.active {
+  color: var(--primary);
+  background: var(--lavender);
+  border-color: var(--primary);
+}
+.logIn {
+  background: var(--primary);
+  color: white;
+}
+.logIn:hover,
+.logIn.active {
+  background: var(--primary-hover);
+}
+.toggle {
+  display: none;
+}
+.panelHeader {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .inner {
+    min-height: 76px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--icon-button-size);
+    grid-template-rows: 76px;
+    column-gap: 16px;
+    row-gap: 0;
+  }
+  .brand {
+    justify-self: start;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .toggle:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--lavender);
+  }
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    min-height: 100dvh;
+    padding: 0 0 40px;
+    background: var(--surface);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 0;
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 300ms ease-in-out, visibility 0s 300ms;
+  }
+  .panelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    flex-shrink: 0;
+    margin-bottom: 36px;
+  }
+  .links,
+  .actions {
+    width: calc(100% - 48px);
+    max-width: 400px;
+    margin-inline: auto;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .actions {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .nav .button,
+  .nav .link {
+    min-height: 54px;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .nav .link {
+    background: var(--surface-alt);
+    color: var(--text);
+  }
+  .linkIcon {
+    color: var(--primary);
+  }
+  .linkArrow {
+    display: block;
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+  .nav .link:hover,
+  .nav .link.active {
+    color: var(--primary);
+    background: var(--lavender);
+  }
+  .open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  :global(html):has(.open),
+  :global(body):has(.open) {
+    overflow: hidden;
+  }
+}

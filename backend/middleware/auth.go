@@ -69,6 +69,17 @@ func unauthorized(w http.ResponseWriter) {
 	http.Error(w, "unauthorized", http.StatusUnauthorized)
 }
 
+func (m *AuthMiddleware) OptionalAuth(next http.HandlerFunc) http.HandlerFunc {
+	authenticated := m.RequireAuth(next)
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") == "" {
+			next(w, r)
+			return
+		}
+		authenticated(w, r)
+	}
+}
+
 func requireRole(next http.HandlerFunc, allowedRoles ...uint) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		roleID, ok := RoleIDFromContext(r.Context())

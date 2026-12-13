@@ -1,0 +1,30 @@
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.filled {
+  color: var(--star);
+}
+.empty {
+  color: var(--border);
+}
+.picker {
+  display: flex;
+  gap: 4px;
+}
+.picker button {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  cursor: pointer;
+}
+.picker button.empty:enabled:hover {
+  color: var(--star);
+}
+.picker button:disabled {
+  cursor: default;
+}

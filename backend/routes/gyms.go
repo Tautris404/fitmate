@@ -12,7 +12,7 @@ func RegisterGymsRoutes(
 	handler *handlers.GymsHandler,
 	authMiddleware *middleware.AuthMiddleware,
 ) {
-	mux.HandleFunc("GET /gyms", handler.GetGyms)
+	mux.HandleFunc("GET /gyms", authMiddleware.OptionalAuth(handler.GetGyms))
 	mux.HandleFunc("GET /gyms/{id}", handler.GetGymByID)
 	mux.HandleFunc("GET /gyms/{id}/trainers", authMiddleware.RequireAuthAndRole(handler.GetGymTrainers, 1, 2))
 	mux.HandleFunc("POST /gyms", authMiddleware.RequireAuthAndRole(handler.CreateGym, 3))

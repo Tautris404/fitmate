@@ -231,7 +231,7 @@
               "      pm.expect(user.id).to.be.a(\"number\").above(0);",
               "      pm.expect(user.email).to.include(\"@\");",
               "      pm.expect(user.first_name).to.be.a(\"string\").that.is.not.empty;",
-              "      pm.expect(user.role_name).to.be.oneOf([\"atletas\", \"treneris\", \"administratorius\"]);",
+              "      pm.expect(user.role_name).to.be.oneOf([\"athlete\", \"trainer\", \"administrator\"]);",
               "    });",
               "  });",
               "}"
@@ -255,7 +255,7 @@
             {
               "key": "data",
               "type": "text",
-              "value": "{\n  \"email\": \"{{first_athlete_email}}\",\n  \"password\": \"Testas123!\",\n  \"role\": 1,\n  \"first_name\": \"Postman Athlete\",\n  \"gender\": \"vyras\",\n  \"bio\": \"Created by the FitMate API tests.\",\n  \"gym_ids\": [\n    1,\n    2\n  ],\n  \"preferred_workout_times\": [\n    {\n      \"day_of_week\": 1,\n      \"start_time\": \"18:00\",\n      \"end_time\": \"19:30\"\n    }\n  ],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1998-03-12\",\n    \"height\": 182,\n    \"weight\": 82.5,\n    \"experience_years\": 3,\n    \"min_age\": 0,\n    \"max_age\": 100,\n    \"preferred_gender\": \"visi\",\n    \"min_experience\": 0,\n    \"max_experience\": 100\n  }\n}"
+              "value": "{\n  \"email\": \"{{first_athlete_email}}\",\n  \"password\": \"Testas123!\",\n  \"role\": 1,\n  \"first_name\": \"Postman Athlete\",\n  \"gender\": \"male\",\n  \"bio\": \"Created by the FitMate API tests.\",\n  \"gym_ids\": [\n    1,\n    2\n  ],\n  \"preferred_workout_times\": [\n    {\n      \"day_of_week\": 1,\n      \"start_time\": \"18:00\",\n      \"end_time\": \"19:30\"\n    }\n  ],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1998-03-12\",\n    \"height\": 182,\n    \"weight\": 82.5,\n    \"experience_years\": 3,\n    \"min_age\": 0,\n    \"max_age\": 100,\n    \"preferred_gender\": \"all\",\n    \"min_experience\": 0,\n    \"max_experience\": 100\n  }\n}"
             },
             {
               "key": "images",
@@ -271,7 +271,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const profile = JSON.parse(pm.variables.replaceIn(\"{\\n  \\\"email\\\": \\\"{{first_athlete_email}}\\\",\\n  \\\"password\\\": \\\"Testas123!\\\",\\n  \\\"role\\\": 1,\\n  \\\"first_name\\\": \\\"Postman Athlete\\\",\\n  \\\"gender\\\": \\\"vyras\\\",\\n  \\\"bio\\\": \\\"Created by the FitMate API tests.\\\",\\n  \\\"gym_ids\\\": [\\n    1,\\n    2\\n  ],\\n  \\\"preferred_workout_times\\\": [\\n    {\\n      \\\"day_of_week\\\": 1,\\n      \\\"start_time\\\": \\\"18:00\\\",\\n      \\\"end_time\\\": \\\"19:30\\\"\\n    }\\n  ],\\n  \\\"athlete_profile\\\": {\\n    \\\"date_of_birth\\\": \\\"1998-03-12\\\",\\n    \\\"height\\\": 182,\\n    \\\"weight\\\": 82.5,\\n    \\\"experience_years\\\": 3,\\n    \\\"min_age\\\": 0,\\n    \\\"max_age\\\": 100,\\n    \\\"preferred_gender\\\": \\\"visi\\\",\\n    \\\"min_experience\\\": 0,\\n    \\\"max_experience\\\": 100\\n  }\\n}\"));",
+              "const profile = JSON.parse(pm.variables.replaceIn(\"{\\n  \\\"email\\\": \\\"{{first_athlete_email}}\\\",\\n  \\\"password\\\": \\\"Testas123!\\\",\\n  \\\"role\\\": 1,\\n  \\\"first_name\\\": \\\"Postman Athlete\\\",\\n  \\\"gender\\\": \\\"male\\\",\\n  \\\"bio\\\": \\\"Created by the FitMate API tests.\\\",\\n  \\\"gym_ids\\\": [\\n    1,\\n    2\\n  ],\\n  \\\"preferred_workout_times\\\": [\\n    {\\n      \\\"day_of_week\\\": 1,\\n      \\\"start_time\\\": \\\"18:00\\\",\\n      \\\"end_time\\\": \\\"19:30\\\"\\n    }\\n  ],\\n  \\\"athlete_profile\\\": {\\n    \\\"date_of_birth\\\": \\\"1998-03-12\\\",\\n    \\\"height\\\": 182,\\n    \\\"weight\\\": 82.5,\\n    \\\"experience_years\\\": 3,\\n    \\\"min_age\\\": 0,\\n    \\\"max_age\\\": 100,\\n    \\\"preferred_gender\\\": \\\"all\\\",\\n    \\\"min_experience\\\": 0,\\n    \\\"max_experience\\\": 100\\n  }\\n}\"));",
               "delete profile.password;",
               "delete profile.role;",
               "const previous = JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\") || \"{}\");",
@@ -438,7 +438,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"first_name\": \"Updated First Athlete\",\n  \"gender\": \"kita\",\n  \"bio\": \"Updated by Postman.\",\n  \"gym_ids\": [\n    2\n  ],\n  \"preferred_workout_times\": [\n    {\n      \"day_of_week\": 2,\n      \"start_time\": \"07:00\",\n      \"end_time\": \"08:00\"\n    },\n    {\n      \"day_of_week\": 4,\n      \"start_time\": \"18:00\",\n      \"end_time\": \"19:00\"\n    }\n  ],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1997-05-20\",\n    \"height\": 184,\n    \"weight\": 80,\n    \"experience_years\": 4,\n    \"min_age\": 18,\n    \"max_age\": 65,\n    \"preferred_gender\": \"visi\",\n    \"min_experience\": 1,\n    \"max_experience\": 15\n  }\n}",
+          "raw": "{\n  \"first_name\": \"Updated First Athlete\",\n  \"gender\": \"other\",\n  \"bio\": \"Updated by Postman.\",\n  \"gym_ids\": [\n    2\n  ],\n  \"preferred_workout_times\": [\n    {\n      \"day_of_week\": 2,\n      \"start_time\": \"07:00\",\n      \"end_time\": \"08:00\"\n    },\n    {\n      \"day_of_week\": 4,\n      \"start_time\": \"18:00\",\n      \"end_time\": \"19:00\"\n    }\n  ],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1997-05-20\",\n    \"height\": 184,\n    \"weight\": 80,\n    \"experience_years\": 4,\n    \"min_age\": 18,\n    \"max_age\": 65,\n    \"preferred_gender\": \"all\",\n    \"min_experience\": 1,\n    \"max_experience\": 15\n  }\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -753,7 +753,7 @@
             {
               "key": "data",
               "type": "text",
-              "value": "{\n  \"email\": \"{{second_athlete_email}}\",\n  \"password\": \"Testas123!\",\n  \"role\": 1,\n  \"first_name\": \"Postman Athlete\",\n  \"gender\": \"vyras\",\n  \"bio\": \"Created by the FitMate API tests.\",\n  \"gym_ids\": [\n    1,\n    2\n  ],\n  \"preferred_workout_times\": [\n    {\n      \"day_of_week\": 1,\n      \"start_time\": \"18:00\",\n      \"end_time\": \"19:30\"\n    }\n  ],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1998-03-12\",\n    \"height\": 182,\n    \"weight\": 82.5,\n    \"experience_years\": 3,\n    \"min_age\": 0,\n    \"max_age\": 100,\n    \"preferred_gender\": \"visi\",\n    \"min_experience\": 0,\n    \"max_experience\": 100\n  }\n}"
+              "value": "{\n  \"email\": \"{{second_athlete_email}}\",\n  \"password\": \"Testas123!\",\n  \"role\": 1,\n  \"first_name\": \"Postman Athlete\",\n  \"gender\": \"male\",\n  \"bio\": \"Created by the FitMate API tests.\",\n  \"gym_ids\": [\n    1,\n    2\n  ],\n  \"preferred_workout_times\": [\n    {\n      \"day_of_week\": 1,\n      \"start_time\": \"18:00\",\n      \"end_time\": \"19:30\"\n    }\n  ],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1998-03-12\",\n    \"height\": 182,\n    \"weight\": 82.5,\n    \"experience_years\": 3,\n    \"min_age\": 0,\n    \"max_age\": 100,\n    \"preferred_gender\": \"all\",\n    \"min_experience\": 0,\n    \"max_experience\": 100\n  }\n}"
             },
             {
               "key": "images",
@@ -769,7 +769,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const profile = JSON.parse(pm.variables.replaceIn(\"{\\n  \\\"email\\\": \\\"{{second_athlete_email}}\\\",\\n  \\\"password\\\": \\\"Testas123!\\\",\\n  \\\"role\\\": 1,\\n  \\\"first_name\\\": \\\"Postman Athlete\\\",\\n  \\\"gender\\\": \\\"vyras\\\",\\n  \\\"bio\\\": \\\"Created by the FitMate API tests.\\\",\\n  \\\"gym_ids\\\": [\\n    1,\\n    2\\n  ],\\n  \\\"preferred_workout_times\\\": [\\n    {\\n      \\\"day_of_week\\\": 1,\\n      \\\"start_time\\\": \\\"18:00\\\",\\n      \\\"end_time\\\": \\\"19:30\\\"\\n    }\\n  ],\\n  \\\"athlete_profile\\\": {\\n    \\\"date_of_birth\\\": \\\"1998-03-12\\\",\\n    \\\"height\\\": 182,\\n    \\\"weight\\\": 82.5,\\n    \\\"experience_years\\\": 3,\\n    \\\"min_age\\\": 0,\\n    \\\"max_age\\\": 100,\\n    \\\"preferred_gender\\\": \\\"visi\\\",\\n    \\\"min_experience\\\": 0,\\n    \\\"max_experience\\\": 100\\n  }\\n}\"));",
+              "const profile = JSON.parse(pm.variables.replaceIn(\"{\\n  \\\"email\\\": \\\"{{second_athlete_email}}\\\",\\n  \\\"password\\\": \\\"Testas123!\\\",\\n  \\\"role\\\": 1,\\n  \\\"first_name\\\": \\\"Postman Athlete\\\",\\n  \\\"gender\\\": \\\"male\\\",\\n  \\\"bio\\\": \\\"Created by the FitMate API tests.\\\",\\n  \\\"gym_ids\\\": [\\n    1,\\n    2\\n  ],\\n  \\\"preferred_workout_times\\\": [\\n    {\\n      \\\"day_of_week\\\": 1,\\n      \\\"start_time\\\": \\\"18:00\\\",\\n      \\\"end_time\\\": \\\"19:30\\\"\\n    }\\n  ],\\n  \\\"athlete_profile\\\": {\\n    \\\"date_of_birth\\\": \\\"1998-03-12\\\",\\n    \\\"height\\\": 182,\\n    \\\"weight\\\": 82.5,\\n    \\\"experience_years\\\": 3,\\n    \\\"min_age\\\": 0,\\n    \\\"max_age\\\": 100,\\n    \\\"preferred_gender\\\": \\\"all\\\",\\n    \\\"min_experience\\\": 0,\\n    \\\"max_experience\\\": 100\\n  }\\n}\"));",
               "delete profile.password;",
               "delete profile.role;",
               "const previous = JSON.parse(pm.collectionVariables.get(\"second_athlete_expected_profile\") || \"{}\");",
@@ -899,7 +899,7 @@
               "  });",
               "  pm.test(\"Correct user and role\", () => {",
               "    pm.expect(data.id).to.eql(Number(pm.collectionVariables.get(\"second_athlete_id\")));",
-              "    pm.expect(data.role_name).to.eql(\"atletas\");",
+              "    pm.expect(data.role_name).to.eql(\"athlete\");",
               "  });",
               "  pm.test(\"Profile images are saved correctly\", () => {",
               "    pm.expect(data.images).to.have.lengthOf(1);",
@@ -937,7 +937,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"first_name\": \"Updated Second Athlete\",\n  \"gender\": \"kita\",\n  \"bio\": \"Updated by Postman.\",\n  \"gym_ids\": [\n    2\n  ],\n  \"preferred_workout_times\": [\n    {\n      \"day_of_week\": 2,\n      \"start_time\": \"07:00\",\n      \"end_time\": \"08:00\"\n    },\n    {\n      \"day_of_week\": 4,\n      \"start_time\": \"18:00\",\n      \"end_time\": \"19:00\"\n    }\n  ],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1995-06-10\",\n    \"height\": 175,\n    \"weight\": 72,\n    \"experience_years\": 2,\n    \"min_age\": 18,\n    \"max_age\": 65,\n    \"preferred_gender\": \"visi\",\n    \"min_experience\": 1,\n    \"max_experience\": 15\n  },\n  \"password\": \"ChangedTestas123!\"\n}",
+          "raw": "{\n  \"first_name\": \"Updated Second Athlete\",\n  \"gender\": \"other\",\n  \"bio\": \"Updated by Postman.\",\n  \"gym_ids\": [\n    2\n  ],\n  \"preferred_workout_times\": [\n    {\n      \"day_of_week\": 2,\n      \"start_time\": \"07:00\",\n      \"end_time\": \"08:00\"\n    },\n    {\n      \"day_of_week\": 4,\n      \"start_time\": \"18:00\",\n      \"end_time\": \"19:00\"\n    }\n  ],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1995-06-10\",\n    \"height\": 175,\n    \"weight\": 72,\n    \"experience_years\": 2,\n    \"min_age\": 18,\n    \"max_age\": 65,\n    \"preferred_gender\": \"all\",\n    \"min_experience\": 1,\n    \"max_experience\": 15\n  },\n  \"password\": \"ChangedTestas123!\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -1018,7 +1018,7 @@
               "  });",
               "  pm.test(\"Correct user and role\", () => {",
               "    pm.expect(data.id).to.eql(Number(pm.collectionVariables.get(\"second_athlete_id\")));",
-              "    pm.expect(data.role_name).to.eql(\"atletas\");",
+              "    pm.expect(data.role_name).to.eql(\"athlete\");",
               "  });",
               "  pm.test(\"Profile images are saved correctly\", () => {",
               "    pm.expect(data.images).to.have.lengthOf(1);",
@@ -1182,7 +1182,7 @@
               "  });",
               "  pm.test(\"Correct user and role\", () => {",
               "    pm.expect(data.id).to.eql(Number(pm.collectionVariables.get(\"second_athlete_id\")));",
-              "    pm.expect(data.role_name).to.eql(\"atletas\");",
+              "    pm.expect(data.role_name).to.eql(\"athlete\");",
               "  });",
               "  pm.test(\"Profile images are saved correctly\", () => {",
               "    pm.expect(data.images).to.have.lengthOf(2);",
@@ -1275,7 +1275,7 @@
               "  });",
               "  pm.test(\"Correct user and role\", () => {",
               "    pm.expect(data.id).to.eql(Number(pm.collectionVariables.get(\"second_athlete_id\")));",
-              "    pm.expect(data.role_name).to.eql(\"atletas\");",
+              "    pm.expect(data.role_name).to.eql(\"athlete\");",
               "  });",
               "  pm.test(\"Profile images are saved correctly\", () => {",
               "    pm.expect(data.images).to.have.lengthOf(1);",
@@ -1293,7 +1293,63 @@
       ]
     },
     {
-      "name": "23 - Get filtered athletes: /athletes",
+      "name": "23 - Clear gyms and workout times to browse athletes of every gym and time: /users/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/users/me",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Updated First Athlete\",\n  \"gender\": \"other\",\n  \"bio\": \"Updated by Postman.\",\n  \"gym_ids\": [],\n  \"preferred_workout_times\": [],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1997-05-20\",\n    \"height\": 184,\n    \"weight\": 80,\n    \"experience_years\": 4,\n    \"min_age\": 18,\n    \"max_age\": 65,\n    \"preferred_gender\": \"all\",\n    \"min_experience\": 1,\n    \"max_experience\": 15\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const profile = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "delete profile.password;",
+              "delete profile.role;",
+              "const previous = JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\") || \"{}\");",
+              "pm.collectionVariables.set(\"first_athlete_expected_profile\", JSON.stringify({...previous, ...profile}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 - Get filtered athletes: /athletes",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/athletes",
@@ -1353,7 +1409,7 @@
       ]
     },
     {
-      "name": "24 - Repeat athlete list with same seed: /athletes",
+      "name": "25 - Repeat athlete list with same seed: /athletes",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/athletes?seed={{athletes_seed}}",
@@ -1390,7 +1446,7 @@
       ]
     },
     {
-      "name": "25 - Get next athlete page with seed and cursor: /athletes",
+      "name": "26 - Get next athlete page with seed and cursor: /athletes",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/athletes?seed={{athletes_seed}}&after_id={{athletes_next_after_id}}",
@@ -1453,7 +1509,165 @@
       ]
     },
     {
-      "name": "26 - Read existing trainer reviews as trainer: /trainers/reviews/me",
+      "name": "27 - Set gym and workout time filters as first athlete: /users/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/users/me",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Updated First Athlete\",\n  \"gender\": \"other\",\n  \"bio\": \"Updated by Postman.\",\n  \"gym_ids\": [\n    2\n  ],\n  \"preferred_workout_times\": [\n    {\n      \"day_of_week\": 2,\n      \"start_time\": \"07:00\",\n      \"end_time\": \"08:00\"\n    },\n    {\n      \"day_of_week\": 4,\n      \"start_time\": \"18:00\",\n      \"end_time\": \"19:00\"\n    }\n  ],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1997-05-20\",\n    \"height\": 184,\n    \"weight\": 80,\n    \"experience_years\": 4,\n    \"min_age\": 18,\n    \"max_age\": 65,\n    \"preferred_gender\": \"all\",\n    \"min_experience\": 1,\n    \"max_experience\": 15\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const profile = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "delete profile.password;",
+              "delete profile.role;",
+              "const previous = JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\") || \"{}\");",
+              "pm.collectionVariables.set(\"first_athlete_expected_profile\", JSON.stringify({...previous, ...profile}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 - Get athletes sharing a gym and an overlapping workout time: /athletes",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/athletes",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json();",
+              "  const mine = JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\"));",
+              "  const minutes = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));",
+              "  const overlaps = (a, b) => a.day_of_week === b.day_of_week && minutes(a.start_time) < minutes(b.end_time) && minutes(b.start_time) < minutes(a.end_time);",
+              "  pm.test(\"Every athlete shares a gym and has an overlapping workout time\", () => {",
+              "    pm.expect(mine.gym_ids).to.be.an(\"array\").that.is.not.empty;",
+              "    pm.expect(mine.preferred_workout_times).to.be.an(\"array\").that.is.not.empty;",
+              "    data.athletes.forEach(athlete => {",
+              "      pm.expect(athlete.gyms.some(gym => mine.gym_ids.includes(gym.id))).to.eql(true);",
+              "      pm.expect(athlete.preferred_workout_times.some(time => mine.preferred_workout_times.some(own => overlaps(time, own)))).to.eql(true);",
+              "    });",
+              "  });",
+              "  pm.test(\"Second athlete with the same gym and an overlapping time is included\", () => {",
+              "    pm.expect(data.athletes.map(x => x.id)).to.include(Number(pm.collectionVariables.get(\"second_athlete_id\")));",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 - Clear gyms and workout times again: /users/me",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/users/me",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"first_name\": \"Updated First Athlete\",\n  \"gender\": \"other\",\n  \"bio\": \"Updated by Postman.\",\n  \"gym_ids\": [],\n  \"preferred_workout_times\": [],\n  \"athlete_profile\": {\n    \"date_of_birth\": \"1997-05-20\",\n    \"height\": 184,\n    \"weight\": 80,\n    \"experience_years\": 4,\n    \"min_age\": 18,\n    \"max_age\": 65,\n    \"preferred_gender\": \"all\",\n    \"min_experience\": 1,\n    \"max_experience\": 15\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const profile = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "delete profile.password;",
+              "delete profile.role;",
+              "const previous = JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\") || \"{}\");",
+              "pm.collectionVariables.set(\"first_athlete_expected_profile\", JSON.stringify({...previous, ...profile}));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 - Read existing trainer reviews as trainer: /trainers/reviews/me",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/trainers/reviews/me",
@@ -1483,11 +1697,12 @@
               "    pm.expect(data).to.be.an(\"array\").that.is.not.empty;",
               "    pm.expect(new Set(data.map(x => x.id)).size).to.eql(data.length);",
               "    data.forEach(item => {",
-              "      pm.expect(item).to.have.all.keys(\"id\", \"author_name\", \"comment\", \"rating\");",
+              "      pm.expect(item).to.have.all.keys(\"id\", \"author_name\", \"comment\", \"rating\", \"is_mine\");",
               "      pm.expect(item.id).to.be.a(\"number\").above(0);",
               "      pm.expect(item.comment).to.be.a(\"string\");",
               "      pm.expect(item.rating).to.be.within(1, 5);",
               "      pm.expect(item.author_name).to.be.a(\"string\").that.is.not.empty;",
+              "      pm.expect(item.is_mine).to.eql(false);",
               "    });",
               "  });",
               "}"
@@ -1497,7 +1712,7 @@
       ]
     },
     {
-      "name": "27 - Read existing trainer reviews as athlete: /trainers/{trainerId}/reviews",
+      "name": "31 - Read existing trainer reviews as athlete: /trainers/{trainerId}/reviews",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/trainers/{{trainer_id}}/reviews",
@@ -1526,7 +1741,7 @@
               "    pm.expect(data).to.be.an(\"array\").that.is.not.empty;",
               "    pm.expect(new Set(data.map(x => x.id)).size).to.eql(data.length);",
               "    data.forEach(item => {",
-              "      pm.expect(item).to.have.all.keys(\"id\", \"author_name\", \"comment\", \"rating\");",
+              "      pm.expect(item).to.have.all.keys(\"id\", \"author_name\", \"comment\", \"rating\", \"is_mine\");",
               "      pm.expect(item.id).to.be.a(\"number\").above(0);",
               "      pm.expect(item.comment).to.be.a(\"string\");",
               "      pm.expect(item.rating).to.be.within(1, 5);",
@@ -1543,7 +1758,7 @@
       ]
     },
     {
-      "name": "28 - List public gyms: /gyms",
+      "name": "32 - List public gyms: /gyms",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/gyms",
@@ -1577,7 +1792,7 @@
       ]
     },
     {
-      "name": "29 - Create test gym as administrator: /gyms",
+      "name": "33 - Create test gym as administrator: /gyms",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/gyms",
@@ -1641,7 +1856,7 @@
       ]
     },
     {
-      "name": "30 - Verify created gym details: /gyms/{id}",
+      "name": "34 - Verify created gym details: /gyms/{id}",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/gyms/{{test_gym_id}}",
@@ -1670,7 +1885,7 @@
       ]
     },
     {
-      "name": "31 - Update test gym as administrator: /gyms/{id}",
+      "name": "35 - Update test gym as administrator: /gyms/{id}",
       "request": {
         "method": "PUT",
         "url": "{{base_url}}/gyms/{{test_gym_id}}",
@@ -1733,7 +1948,7 @@
       ]
     },
     {
-      "name": "32 - Verify updated gym details: /gyms/{id}",
+      "name": "36 - Verify updated gym details: /gyms/{id}",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/gyms/{{test_gym_id}}",
@@ -1762,7 +1977,7 @@
       ]
     },
     {
-      "name": "33 - List gym trainers: /gyms/{id}/trainers",
+      "name": "37 - List gym trainers: /gyms/{id}/trainers",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/gyms/1/trainers",
@@ -1802,6 +2017,8 @@
               "      pm.expect(trainer.education).to.be.a(\"string\").that.is.not.empty;",
               "      pm.expect(trainer).not.to.have.property(\"email\");",
               "      pm.expect(trainer).not.to.have.property(\"password_hash\");",
+              "      pm.expect(trainer.liked).to.be.a(\"boolean\");",
+              "      pm.expect(trainer.my_review_id).to.eql(null);",
               "    });",
               "  });",
               "  pm.test(\"First trainer page and review statistics are correct\", () => {",
@@ -1820,7 +2037,7 @@
       ]
     },
     {
-      "name": "34 - Get next gym trainer page without duplicates: /gyms/{id}/trainers",
+      "name": "38 - Get next gym trainer page without duplicates: /gyms/{id}/trainers",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/gyms/1/trainers?page=2",
@@ -1874,7 +2091,7 @@
       ]
     },
     {
-      "name": "35 - Delete test gym as administrator: /gyms/{id}",
+      "name": "39 - Delete test gym as administrator: /gyms/{id}",
       "request": {
         "method": "DELETE",
         "url": "{{base_url}}/gyms/{{test_gym_id}}",
@@ -1910,7 +2127,7 @@
       ]
     },
     {
-      "name": "36 - Verify deleted gym is no longer available: /gyms/{id}",
+      "name": "40 - Verify deleted gym is no longer available: /gyms/{id}",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/gyms/{{test_gym_id}}",
@@ -1933,7 +2150,7 @@
       ]
     },
     {
-      "name": "37 - First athlete likes second athlete - no match: /swipes",
+      "name": "41 - First athlete likes second athlete - no match: /swipes",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/swipes",
@@ -1955,7 +2172,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"target_user_id\": {{second_athlete_id}},\n  \"action\": \"patinka\"\n}",
+          "raw": "{\n  \"target_user_id\": {{second_athlete_id}},\n  \"action\": \"like\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -1982,7 +2199,7 @@
       ]
     },
     {
-      "name": "38 - Second athlete likes first athlete - match: /swipes",
+      "name": "42 - Second athlete likes first athlete - match: /swipes",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/swipes",
@@ -2004,7 +2221,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"target_user_id\": {{first_athlete_id}},\n  \"action\": \"patinka\"\n}",
+          "raw": "{\n  \"target_user_id\": {{first_athlete_id}},\n  \"action\": \"like\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -2031,7 +2248,7 @@
       ]
     },
     {
-      "name": "39 - Verify swiped athlete is excluded from recommendations: /athletes",
+      "name": "43 - Verify swiped athlete is excluded from recommendations: /athletes",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/athletes?seed={{athletes_seed}}",
@@ -2091,7 +2308,7 @@
       ]
     },
     {
-      "name": "40 - Reject malformed review JSON: /reviews",
+      "name": "44 - Reject malformed review JSON: /reviews",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/reviews",
@@ -2137,7 +2354,7 @@
       ]
     },
     {
-      "name": "41 - Reject out-of-range review rating: /reviews",
+      "name": "45 - Reject out-of-range review rating: /reviews",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/reviews",
@@ -2183,7 +2400,7 @@
       ]
     },
     {
-      "name": "42 - Reject incorrect review field type: /reviews",
+      "name": "46 - Reject incorrect review field type: /reviews",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/reviews",
@@ -2229,7 +2446,7 @@
       ]
     },
     {
-      "name": "43 - Write trainer review as first athlete: /reviews",
+      "name": "47 - Write trainer review as first athlete: /reviews",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/reviews",
@@ -2280,7 +2497,7 @@
       ]
     },
     {
-      "name": "44 - Read created review: /reviews/{id}",
+      "name": "48 - Read created review: /reviews/{id}",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/reviews/{{test_review_id}}",
@@ -2310,7 +2527,8 @@
               "      id: Number(pm.collectionVariables.get(\"test_review_id\")),",
               "      author_name: JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\")).first_name,",
               "      comment: \"Great trainer\",",
-              "      rating: 5",
+              "      rating: 5,",
+              "      is_mine: true",
               "    });",
               "  });",
               "}"
@@ -2320,7 +2538,45 @@
       ]
     },
     {
-      "name": "45 - Update own review: /reviews/{id}",
+      "name": "49 - Verify own review id in gym trainer list: /gyms/{id}/trainers",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/gyms/1/trainers",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json();",
+              "  pm.test(\"Only the reviewed trainer has my_review_id\", () => {",
+              "    const trainer = data.trainers.find(x => x.id === Number(pm.collectionVariables.get(\"trainer_id\")));",
+              "    pm.expect(trainer).not.to.eql(undefined);",
+              "    pm.expect(trainer.my_review_id).to.eql(Number(pm.collectionVariables.get(\"test_review_id\")));",
+              "    data.trainers.filter(x => x.id !== trainer.id).forEach(x => pm.expect(x.my_review_id).to.eql(null));",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "50 - Update own review: /reviews/{id}",
       "request": {
         "method": "PUT",
         "url": "{{base_url}}/reviews/{{test_review_id}}",
@@ -2370,7 +2626,7 @@
       ]
     },
     {
-      "name": "46 - Verify saved changes to own review: /reviews/{id}",
+      "name": "51 - Verify saved changes to own review: /reviews/{id}",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/reviews/{{test_review_id}}",
@@ -2400,7 +2656,8 @@
               "      id: Number(pm.collectionVariables.get(\"test_review_id\")),",
               "      author_name: JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\")).first_name,",
               "      comment: \"Updated review\",",
-              "      rating: 4",
+              "      rating: 4,",
+              "      is_mine: true",
               "    });",
               "  });",
               "}"
@@ -2410,7 +2667,7 @@
       ]
     },
     {
-      "name": "47 - Verify updated review appears in own trainer reviews: /trainers/reviews/me",
+      "name": "52 - Verify updated review appears in own trainer reviews: /trainers/reviews/me",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/trainers/reviews/me",
@@ -2440,7 +2697,7 @@
               "    pm.expect(data).to.be.an(\"array\").that.is.not.empty;",
               "    pm.expect(new Set(data.map(x => x.id)).size).to.eql(data.length);",
               "    const review = data.find(x => x.id === Number(pm.collectionVariables.get(\"test_review_id\")));",
-              "    pm.expect(review).to.deep.eql({id: Number(pm.collectionVariables.get(\"test_review_id\")), author_name: JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\")).first_name, comment: \"Updated review\", rating: 4});",
+              "    pm.expect(review).to.deep.eql({id: Number(pm.collectionVariables.get(\"test_review_id\")), author_name: JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\")).first_name, comment: \"Updated review\", rating: 4, is_mine: false});",
               "    data.forEach(item => {",
               "      pm.expect(item.rating).to.be.within(1, 5);",
               "      pm.expect(item.author_name).to.be.a(\"string\").that.is.not.empty;",
@@ -2453,7 +2710,7 @@
       ]
     },
     {
-      "name": "48 - Verify updated review appears in public trainer reviews: /trainers/{trainerId}/reviews",
+      "name": "53 - Verify updated review appears in public trainer reviews: /trainers/{trainerId}/reviews",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/trainers/{{trainer_id}}/reviews",
@@ -2482,14 +2739,17 @@
               "    pm.expect(data).to.be.an(\"array\").that.is.not.empty;",
               "    pm.expect(new Set(data.map(x => x.id)).size).to.eql(data.length);",
               "    const review = data.find(x => x.id === Number(pm.collectionVariables.get(\"test_review_id\")));",
-              "    pm.expect(review).to.deep.eql({id: Number(pm.collectionVariables.get(\"test_review_id\")), author_name: JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\")).first_name, comment: \"Updated review\", rating: 4});",
+              "    pm.expect(review).to.deep.eql({id: Number(pm.collectionVariables.get(\"test_review_id\")), author_name: JSON.parse(pm.collectionVariables.get(\"first_athlete_expected_profile\")).first_name, comment: \"Updated review\", rating: 4, is_mine: true});",
+              "    pm.expect(data[0].id).to.eql(Number(pm.collectionVariables.get(\"test_review_id\")));",
+              "    pm.expect(data.filter(x => x.is_mine).length).to.eql(1);",
               "    data.forEach(item => {",
               "      pm.expect(item.rating).to.be.within(1, 5);",
               "      pm.expect(item.author_name).to.be.a(\"string\").that.is.not.empty;",
               "    });",
               "  });",
-              "  pm.test(\"Public and own trainer review lists agree\", () => {",
-              "    pm.expect(data).to.deep.eql(JSON.parse(pm.collectionVariables.get(\"trainer_reviews\")));",
+              "  pm.test(\"Public and own trainer review lists contain the same reviews\", () => {",
+              "    const strip = (list) => list.map(({is_mine, ...review}) => review).sort((a, b) => a.id - b.id);",
+              "    pm.expect(strip(data)).to.deep.eql(strip(JSON.parse(pm.collectionVariables.get(\"trainer_reviews\"))));",
               "  });",
               "}"
             ]
@@ -2498,7 +2758,7 @@
       ]
     },
     {
-      "name": "49 - Delete own review: /reviews/{id}",
+      "name": "54 - Delete own review: /reviews/{id}",
       "request": {
         "method": "DELETE",
         "url": "{{base_url}}/reviews/{{test_review_id}}",
@@ -2534,7 +2794,7 @@
       ]
     },
     {
-      "name": "50 - Verify deleted review is no longer available: /reviews/{id}",
+      "name": "55 - Verify deleted review is no longer available: /reviews/{id}",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/reviews/{{test_review_id}}",
@@ -2564,7 +2824,106 @@
       ]
     },
     {
-      "name": "51 - Delete second athlete as administrator: /users/{id}",
+      "name": "56 - Like trainer as first athlete: /trainers/{trainerId}/likes",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/trainers/{{trainer_id}}/likes",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response message\", () => pm.expect(pm.response.text()).to.include(\"trainer liked successfully\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "57 - Reject liking the same trainer twice: /trainers/{trainerId}/likes",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/trainers/{{trainer_id}}/likes",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Response message\", () => pm.expect(pm.response.text()).to.include(\"trainer already liked\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "58 - Verify liked trainer in gym trainer list: /gyms/{id}/trainers",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/gyms/1/trainers",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "  const data = pm.response.json();",
+              "  pm.test(\"Only the liked trainer is marked as liked\", () => {",
+              "    const trainer = data.trainers.find(x => x.id === Number(pm.collectionVariables.get(\"trainer_id\")));",
+              "    pm.expect(trainer).not.to.eql(undefined);",
+              "    pm.expect(trainer.liked).to.eql(true);",
+              "    pm.expect(trainer.my_review_id).to.eql(null);",
+              "    data.trainers.filter(x => x.id !== trainer.id).forEach(x => pm.expect(x.liked).to.eql(false));",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "59 - Delete second athlete as administrator: /users/{id}",
       "request": {
         "method": "DELETE",
         "url": "{{base_url}}/users/{{second_athlete_id}}",
@@ -2600,7 +2959,7 @@
       ]
     },
     {
-      "name": "52 - Verify deleted second athlete is no longer available: /users/{id}",
+      "name": "60 - Verify deleted second athlete is no longer available: /users/{id}",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/users/{{second_athlete_id}}",
@@ -2630,7 +2989,7 @@
       ]
     },
     {
-      "name": "53 - Delete own account as first athlete: /users/me",
+      "name": "61 - Delete own account as first athlete: /users/me",
       "request": {
         "method": "DELETE",
         "url": "{{base_url}}/users/me",
@@ -2666,7 +3025,7 @@
       ]
     },
     {
-      "name": "54 - Verify deleted first athlete is no longer available: /users/{id}",
+      "name": "62 - Verify deleted first athlete is no longer available: /users/{id}",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/users/{{first_athlete_id}}",
@@ -2696,7 +3055,7 @@
       ]
     },
     {
-      "name": "55 - Verify original user count after cleanup: /users",
+      "name": "63 - Verify original user count after cleanup: /users",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/users?limit=100",
@@ -2735,7 +3094,7 @@
               "      pm.expect(user.id).to.be.a(\"number\").above(0);",
               "      pm.expect(user.email).to.include(\"@\");",
               "      pm.expect(user.first_name).to.be.a(\"string\").that.is.not.empty;",
-              "      pm.expect(user.role_name).to.be.oneOf([\"atletas\", \"treneris\", \"administratorius\"]);",
+              "      pm.expect(user.role_name).to.be.oneOf([\"athlete\", \"trainer\", \"administrator\"]);",
               "    });",
               "  });",
               "  pm.test(\"Cleanup restores the original users\", () => {",
@@ -2750,7 +3109,7 @@
       ]
     },
     {
-      "name": "56 - Refresh administrator without an access JWT: /auth/refresh",
+      "name": "64 - Refresh administrator without an access JWT: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -2814,7 +3173,7 @@
       ]
     },
     {
-      "name": "57 - Reject previously consumed refresh token: /auth/refresh",
+      "name": "65 - Reject previously consumed refresh token: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -2854,7 +3213,7 @@
       ]
     },
     {
-      "name": "58 - Refresh again using the replacement token: /auth/refresh",
+      "name": "66 - Refresh again using the replacement token: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -2918,7 +3277,7 @@
       ]
     },
     {
-      "name": "59 - Reject second consumed refresh token: /auth/refresh",
+      "name": "67 - Reject second consumed refresh token: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -2958,7 +3317,7 @@
       ]
     },
     {
-      "name": "60 - Log out administrator: /auth/logout",
+      "name": "68 - Log out administrator: /auth/logout",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/logout",
@@ -2998,7 +3357,7 @@
       ]
     },
     {
-      "name": "61 - Repeat logout successfully: /auth/logout",
+      "name": "69 - Repeat logout successfully: /auth/logout",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/logout",
@@ -3038,7 +3397,7 @@
       ]
     },
     {
-      "name": "62 - Reject refresh after logout: /auth/refresh",
+      "name": "70 - Reject refresh after logout: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -3078,7 +3437,7 @@
       ]
     },
     {
-      "name": "63 - Other user can still refresh after administrator logout: /auth/refresh",
+      "name": "71 - Other user can still refresh after administrator logout: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -3142,7 +3501,7 @@
       ]
     },
     {
-      "name": "64 - Access JWT still works after logout: /users",
+      "name": "72 - Access JWT still works after logout: /users",
       "request": {
         "method": "GET",
         "url": "{{base_url}}/users?limit=1",
@@ -3171,7 +3530,7 @@
       ]
     },
     {
-      "name": "65 - Log out trainer after auth checks: /auth/logout",
+      "name": "73 - Log out trainer after auth checks: /auth/logout",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/logout",
@@ -3211,7 +3570,7 @@
       ]
     },
     {
-      "name": "66 - Deleted athlete cannot refresh: /auth/refresh",
+      "name": "74 - Deleted athlete cannot refresh: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -3251,7 +3610,7 @@
       ]
     },
     {
-      "name": "67 - Missing token: /auth/refresh",
+      "name": "75 - Missing token: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -3291,7 +3650,7 @@
       ]
     },
     {
-      "name": "68 - Empty token: /auth/refresh",
+      "name": "76 - Empty token: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -3331,7 +3690,7 @@
       ]
     },
     {
-      "name": "69 - Malformed token: /auth/refresh",
+      "name": "77 - Malformed token: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -3371,7 +3730,7 @@
       ]
     },
     {
-      "name": "70 - Unknown well-formed token: /auth/refresh",
+      "name": "78 - Unknown well-formed token: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -3411,7 +3770,7 @@
       ]
     },
     {
-      "name": "71 - Invalid JSON: /auth/refresh",
+      "name": "79 - Invalid JSON: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -3451,7 +3810,7 @@
       ]
     },
     {
-      "name": "72 - Wrong token type: /auth/refresh",
+      "name": "80 - Wrong token type: /auth/refresh",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/refresh",
@@ -3491,7 +3850,7 @@
       ]
     },
     {
-      "name": "73 - Missing token: /auth/logout",
+      "name": "81 - Missing token: /auth/logout",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/logout",
@@ -3531,7 +3890,7 @@
       ]
     },
     {
-      "name": "74 - Empty token: /auth/logout",
+      "name": "82 - Empty token: /auth/logout",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/logout",
@@ -3571,7 +3930,7 @@
       ]
     },
     {
-      "name": "75 - Malformed token: /auth/logout",
+      "name": "83 - Malformed token: /auth/logout",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/logout",
@@ -3611,7 +3970,7 @@
       ]
     },
     {
-      "name": "76 - Unknown well-formed token: /auth/logout",
+      "name": "84 - Unknown well-formed token: /auth/logout",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/logout",
@@ -3651,7 +4010,7 @@
       ]
     },
     {
-      "name": "77 - Invalid JSON: /auth/logout",
+      "name": "85 - Invalid JSON: /auth/logout",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/logout",
@@ -3691,7 +4050,7 @@
       ]
     },
     {
-      "name": "78 - Wrong token type: /auth/logout",
+      "name": "86 - Wrong token type: /auth/logout",
       "request": {
         "method": "POST",
         "url": "{{base_url}}/auth/logout",

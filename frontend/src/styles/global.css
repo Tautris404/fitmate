@@ -1,0 +1,83 @@
+:root {
+  font-family: 'Manrope', sans-serif;
+  color: var(--text);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  /* Colors */
+  --primary: #6941c6;
+  --primary-hover: #5532a5;
+  --lavender: #ede7fa;
+  --selection: #ddcef5;
+  --background: #f5f3fa;
+  --surface: #ffffff;
+  --surface-alt: #f8f6fc;
+  --text: #201b2c;
+  --muted: #655f72;
+  --border: #ddd6e8;
+  --divider: #e6e6e9;
+  --danger: #b42318;
+  --danger-bg: #fff0ee;
+  --success: #067647;
+  --success-bg: #ecfdf3;
+  --star: #f5a524;
+  --footer-bg: #251b39;
+  --footer-text: #d3c8e5;
+  --footer-link-hover: #d9c6ff;
+
+  /* Corner radius */
+  --radius-xs: 6px;   /* calendar days, compact controls */
+  --radius-sm: 12px;  /* inputs, options, small buttons, photos, alerts */
+  --radius-md: 16px;  /* popups */
+  --radius-lg: 24px;  /* cards, dialogs, avatars */
+  --radius-pill: 999px; /* buttons, badges, tags */
+
+  /* Sizes */
+  --header-height: 89px; /* 88px bar + 1px border */
+  --control-height: 48px;
+  --icon-button-size: 44px;
+  --card-padding: 28px;
+  /* Every profile photo is shown in portrait 3:4, cropped toward the top where faces usually are. */
+  --photo-ratio: 3 / 4;
+  --photo-focus: 50% 22%;
+  --focus-ring: 0 0 0 3px var(--lavender);
+
+  /* Shadows */
+  --shadow-popup: 0 4px 12px #201b2c14;
+  --shadow-dialog: 0 16px 60px #201b2c30;
+  --backdrop: #201b2c80;
+
+  /* Motion */
+  --ui-transition: 300ms ease-in-out;
+  --ui-fade-duration: 300ms;
+}
+@media (max-width: 1023px) {
+  :root {
+    --header-height: 77px; /* compact header, see Header.module.css */
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --radius-lg: 20px;
+    --card-padding: 20px;
+  }
+}
+* { box-sizing: border-box; }
+/* Always reserve the scrollbar space so opening a dialog (which locks scrolling) does not shift the page. */
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+body { margin: 0; min-width: 320px; }
+#root { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:where(button, a, input, select, textarea) {
+  transition: color var(--ui-transition), background-color var(--ui-transition), border-color var(--ui-transition), box-shadow var(--ui-transition), opacity var(--ui-transition), text-decoration-color var(--ui-transition);
+}
+:where(button, a):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+::selection { background: var(--selection); color: var(--text); }
+.container { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+@media (max-width: 767px) { .container { width: calc(100% - 32px); } }

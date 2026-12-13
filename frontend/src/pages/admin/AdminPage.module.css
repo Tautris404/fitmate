@@ -1,0 +1,126 @@
+.page {
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 48px 64px;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.heading h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.card {
+  padding: var(--card-padding);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list[aria-busy='true'] {
+  opacity: 0.65;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 130px auto;
+  grid-template-areas: 'identity badge actions';
+  align-items: center;
+  gap: 20px;
+  padding-block: 16px;
+}
+.row + .row {
+  border-top: 1px solid var(--divider);
+}
+.row:first-child {
+  padding-top: 0;
+}
+.identity {
+  grid-area: identity;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.identity strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.identity span,
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.badge {
+  grid-area: badge;
+  justify-self: start;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--primary);
+  background: var(--lavender);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.actions {
+  grid-area: actions;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+@media (max-width: 767px) {
+  .page {
+    padding-block: 28px 40px;
+  }
+  .heading h1 {
+    font-size: 26px;
+  }
+  /* Name, email and role on the left; the buttons on the right. */
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'identity actions'
+      'badge actions';
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+  /* Edit and Delete side by side; tighter buttons leave room for the email. */
+  .actions {
+    align-self: center;
+  }
+  .actions button {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  /* Long emails end with "…" instead of breaking mid-word. */
+  .identity span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

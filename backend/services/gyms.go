@@ -24,8 +24,8 @@ func NewGymsService(gymsRepository *repositories.GymsRepository) *GymsService {
 	return &GymsService{gymsRepository: gymsRepository}
 }
 
-func (s *GymsService) GetGyms(ctx context.Context) ([]models.Gym, error) {
-	gyms, err := s.gymsRepository.GetGyms(ctx)
+func (s *GymsService) GetGyms(ctx context.Context, userID uint) ([]models.Gym, error) {
+	gyms, err := s.gymsRepository.GetGyms(ctx, userID)
 	if err != nil {
 		return nil, ErrFailedToGetGyms
 	}
@@ -49,7 +49,7 @@ func (s *GymsService) GetGymByID(ctx context.Context, gymID uint) (models.Gym, e
 	return gym, nil
 }
 
-func (s *GymsService) GetGymTrainers(ctx context.Context, gymID uint, page int) (models.TrainerListResponse, error) {
+func (s *GymsService) GetGymTrainers(ctx context.Context, gymID, viewerID uint, page int) (models.TrainerListResponse, error) {
 	if err := validateGymID(gymID); err != nil {
 		return models.TrainerListResponse{}, err
 	}
@@ -61,12 +61,12 @@ func (s *GymsService) GetGymTrainers(ctx context.Context, gymID uint, page int) 
 	}
 
 	offset := (page - 1) * gymTrainersPageSize
-	trainers, total, err := s.gymsRepository.GetGymTrainers(ctx, gymID, gymTrainersPageSize, offset)
+	trainers, total, err := s.gymsRepository.GetGymTrainers(ctx, gymID, viewerID, gymTrainersPageSize, offset)
 	if err != nil {
 		return models.TrainerListResponse{}, ErrFailedToGetGymTrainers
 	}
 	totalPages := total / gymTrainersPageSize
-	if total % gymTrainersPageSize != 0 {
+	if total%gymTrainersPageSize != 0 {
 		totalPages++
 	}
 	return models.TrainerListResponse{

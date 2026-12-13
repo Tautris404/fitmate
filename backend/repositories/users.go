@@ -143,7 +143,7 @@ func (r *UsersRepository) AddUserImage(ctx context.Context, userID uint, imageUR
 	if err != nil {
 		return 0, err
 	}
-	if imageCount >= 10 {
+	if imageCount >= models.MaxProfileImages {
 		return 0, ErrUserImageLimitExceeded
 	}
 

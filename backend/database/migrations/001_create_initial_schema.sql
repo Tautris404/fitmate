@@ -9,7 +9,7 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     role_id INTEGER NOT NULL REFERENCES roles(id),
     first_name VARCHAR(50) NOT NULL,
-    gender VARCHAR(7) NOT NULL CHECK (gender IN ('vyras', 'moteris', 'kita')),
+    gender VARCHAR(7) NOT NULL CHECK (gender IN ('male', 'female', 'other')),
     bio TEXT,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -69,7 +69,7 @@ CREATE TABLE athlete_profiles (
     experience_years INTEGER NOT NULL CHECK (experience_years >= 0),
     min_age INTEGER NOT NULL DEFAULT 0 CHECK (min_age BETWEEN 0 AND 100),
     max_age INTEGER NOT NULL DEFAULT 100 CHECK (max_age BETWEEN 0 AND 100),
-    preferred_gender VARCHAR(7) NOT NULL DEFAULT 'visi' CHECK (preferred_gender IN ('visi', 'vyras', 'moteris', 'kita')),
+    preferred_gender VARCHAR(7) NOT NULL DEFAULT 'all' CHECK (preferred_gender IN ('all', 'male', 'female', 'other')),
     min_experience INTEGER NOT NULL DEFAULT 0 CHECK (min_experience BETWEEN 0 AND 100),
     max_experience INTEGER NOT NULL DEFAULT 100 CHECK (max_experience BETWEEN 0 AND 100),
     CONSTRAINT athlete_profiles_preferred_age_range_check CHECK (min_age <= max_age),
@@ -98,7 +98,7 @@ CREATE TABLE swipes (
     id SERIAL PRIMARY KEY,
     swiper_user_id INTEGER NOT NULL REFERENCES athlete_profiles(user_id) ON DELETE CASCADE,
     target_user_id INTEGER NOT NULL REFERENCES athlete_profiles(user_id) ON DELETE CASCADE,
-    action VARCHAR(9) NOT NULL CHECK (action IN ('patinka', 'nepatinka')),
+    action VARCHAR(9) NOT NULL CHECK (action IN ('like', 'dislike')),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CHECK (swiper_user_id <> target_user_id),
     UNIQUE (swiper_user_id, target_user_id)

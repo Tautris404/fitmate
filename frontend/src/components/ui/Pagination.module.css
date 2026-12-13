@@ -1,0 +1,35 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pageField {
+  width: 64px;
+  min-height: var(--control-height);
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.pageField::-webkit-outer-spin-button,
+.pageField::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+.pageField:enabled:hover {
+  border-color: var(--primary);
+}
+.pageField:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+.pageField:disabled {
+  opacity: 0.65;
+}

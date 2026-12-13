@@ -1,0 +1,168 @@
+.page {
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 48px 64px;
+}
+.heading h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.card {
+  padding: var(--card-padding);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.overview,
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.sectionHeader {
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.card h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+.identity {
+  flex: 1;
+  min-width: 0;
+}
+.identity h2 {
+  margin-top: 10px;
+  font-size: 30px;
+}
+.identity p,
+.sectionHeader p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.avatar {
+  width: 96px;
+  aspect-ratio: var(--photo-ratio);
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  object-position: var(--photo-focus);
+  flex-shrink: 0;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--primary);
+  background: var(--lavender);
+  font-size: 11px;
+  font-weight: 700;
+}
+.bio {
+  margin: 24px 0;
+  color: var(--muted);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.infoRow {
+  display: flex;
+  gap: 28px;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--divider);
+}
+.details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 28px;
+}
+.details span {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.trainerDetails {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+.details strong {
+  color: var(--text);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.tags {
+  flex: 0 1 50%;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-content: flex-start;
+  gap: 8px;
+}
+.tags span {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+/* One row for all photos (a profile has at most 6). */
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.photo {
+  width: 100%;
+  aspect-ratio: var(--photo-ratio);
+  object-fit: cover;
+  object-position: var(--photo-focus);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-block: 28px 40px;
+  }
+  .overview {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .overview > button {
+    width: 100%;
+  }
+  .avatar {
+    width: 76px;
+  }
+  .identity h2 {
+    font-size: 25px;
+  }
+  .sectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .infoRow {
+    flex-direction: column;
+  }
+  .tags {
+    flex-basis: auto;
+    justify-content: flex-start;
+  }
+  .photoGrid {
+    gap: 8px;
+  }
+}

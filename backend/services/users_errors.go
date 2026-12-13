@@ -1,6 +1,11 @@
 package services
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+
+	"fitmate/backend/models"
+)
 
 var (
 	ErrPasswordTooLong       = errors.New("password must not exceed 72 bytes")
@@ -12,7 +17,7 @@ var (
 	ErrFailedToGetProfile    = errors.New("failed to get profile")
 	ErrFailedToUpdateProfile = errors.New("failed to update profile")
 	ErrFailedToDeleteProfile = errors.New("failed to delete profile")
-	ErrImageLimitExceeded    = errors.New("profile cannot have more than 10 images")
+	ErrImageLimitExceeded    = fmt.Errorf("profile cannot have more than %d images", models.MaxProfileImages)
 	ErrFailedToAddImage      = errors.New("failed to add image")
 	ErrSingleImageRequired   = errors.New("exactly one image is required")
 	ErrInvalidImageID        = errors.New("invalid image id")

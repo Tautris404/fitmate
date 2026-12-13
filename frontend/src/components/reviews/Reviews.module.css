@@ -1,0 +1,63 @@
+/* Reviews dialog and the trainer's own reviews on the profile page. */
+.reviewSummary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-weight: 700;
+}
+.reviewSummary button {
+  margin-left: auto;
+}
+.reviews {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reviews li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: 16px;
+}
+.reviews li + li {
+  border-top: 1px solid var(--divider);
+}
+.reviews li:first-child {
+  padding-top: 0;
+}
+.reviews p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.youBadge {
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--lavender);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+.reviewHeader > :last-child {
+  margin-left: auto;
+}
+.reviewActions {
+  display: flex;
+  gap: 8px;
+}
+.reviewActions button {
+  min-height: 40px;
+  padding-inline: 16px;
+}
+

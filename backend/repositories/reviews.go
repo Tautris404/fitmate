@@ -17,15 +17,15 @@ func NewReviewsRepository(db *pgxpool.Pool) *ReviewsRepository {
 	return &ReviewsRepository{db: db}
 }
 
-func (r *ReviewsRepository) GetReviewByID(ctx context.Context, reviewID uint) (models.Review, error) {
+func (r *ReviewsRepository) GetReviewByID(ctx context.Context, reviewID, viewerID uint) (models.Review, error) {
 	var review models.Review
 
 	err := r.db.QueryRow(ctx, `
-		SELECT r.id, u.first_name, COALESCE(r.comment, ''), r.rating
+		SELECT r.id, u.first_name, COALESCE(r.comment, ''), r.rating, r.author_id = $2
 		FROM reviews r
 		JOIN users u ON u.id = r.author_id
-		WHERE r.id = $1`, reviewID,
-	).Scan(&review.ID, &review.AuthorName, &review.Comment, &review.Rating)
+		WHERE r.id = $1`, reviewID, viewerID,
+	).Scan(&review.ID, &review.AuthorName, &review.Comment, &review.Rating, &review.IsMine)
 	if err != nil {
 		return models.Review{}, err
 	}

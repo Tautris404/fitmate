@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"strconv"
 
+	"fitmate/backend/middleware"
 	"fitmate/backend/models"
 	"fitmate/backend/services"
 )
@@ -21,7 +22,9 @@ func NewGymsHandler(gymsService *services.GymsService) *GymsHandler {
 }
 
 func (h *GymsHandler) GetGyms(w http.ResponseWriter, r *http.Request) {
-	gyms, err := h.gymsService.GetGyms(r.Context())
+	userID, _ := middleware.UserIDFromContext(r.Context())
+	w.Header().Set("Cache-Control", "no-store")
+	gyms, err := h.gymsService.GetGyms(r.Context(), userID)
 	if err != nil {
 		log.Printf(logGetGymsFailed, err)
 		http.Error(w, messageInternalServerError, http.StatusInternalServerError)
@@ -76,7 +79,8 @@ func (h *GymsHandler) GetGymTrainers(w http.ResponseWriter, r *http.Request) {
 		page = value
 	}
 
-	response, err := h.gymsService.GetGymTrainers(r.Context(), uint(gymID), page)
+	viewerID, _ := middleware.UserIDFromContext(r.Context())
+	response, err := h.gymsService.GetGymTrainers(r.Context(), uint(gymID), viewerID, page)
 	if err != nil {
 		switch {
 		case errors.Is(err, services.ErrInvalidGymID), errors.Is(err, services.ErrInvalidPage):

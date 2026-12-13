@@ -44,7 +44,7 @@ func (s *AuthService) Register(
 		registerRequest.TrainerProfile.Education = strings.TrimSpace(registerRequest.TrainerProfile.Education)
 	}
 
-	if len(images) < 1 || len(images) > 10 {
+	if len(images) < 1 || len(images) > models.MaxProfileImages {
 		return 0, ErrImageCountInvalid
 	}
 
@@ -169,7 +169,7 @@ func validateGender(gender string) error {
 		return ErrGenderEmpty
 	}
 
-	if gender != "vyras" && gender != "moteris" && gender != "kita" {
+	if gender != "male" && gender != "female" && gender != "other" {
 		return ErrGenderInvalid
 	}
 	return nil
@@ -307,7 +307,7 @@ func validatePreferredAgeRange(minAge, maxAge int) error {
 }
 
 func validatePreferredGender(gender string) error {
-	if gender != "visi" && gender != "vyras" && gender != "moteris" && gender != "kita" {
+	if gender != "all" && gender != "male" && gender != "female" && gender != "other" {
 		return ErrPreferredGenderInvalid
 	}
 	return nil

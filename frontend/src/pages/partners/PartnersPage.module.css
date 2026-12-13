@@ -1,0 +1,120 @@
+.page {
+  /* The card keeps 3:4 and is as wide as fits: 460px at most, the screen width, and the
+     window height minus the header, title, buttons and spacing (--partner-chrome). */
+  --partner-chrome: 176px;
+  width: min(calc(100% - 32px), 460px, max(240px, calc((100dvh - var(--header-height) - var(--partner-chrome)) * 0.75)));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 24px;
+  /* Cards slide out sideways; keep them from causing a horizontal scrollbar. */
+  overflow-x: clip;
+}
+.page h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* The wrapper plays the enter animation and the card the slide, so a quick click
+   during the enter animation still slides (keep 350ms in sync with SLIDE_MS in usePartners.ts). */
+.cardEnter {
+  animation: cardEnter var(--ui-fade-duration) ease-out;
+}
+.swipeCard {
+  transition: transform 350ms ease-in, opacity 350ms ease-in;
+}
+.leaveLeft {
+  transform: translateX(-130%) rotate(-10deg);
+  opacity: 0;
+}
+.leaveRight {
+  transform: translateX(130%) rotate(10deg);
+  opacity: 0;
+}
+@keyframes cardEnter {
+  from {
+    transform: translateY(16px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cardEnter {
+    animation: none;
+  }
+  .leaveLeft,
+  .leaveRight {
+    transform: none;
+  }
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.choice {
+  min-height: 56px;
+  font-size: 16px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px var(--card-padding);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+}
+.empty h2 {
+  margin: 4px 0 0;
+  font-size: 22px;
+}
+.empty p {
+  max-width: 380px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--lavender);
+  color: var(--primary);
+}
+
+.match {
+  align-items: center;
+  text-align: center;
+}
+.matchPhoto {
+  width: 120px;
+  aspect-ratio: var(--photo-ratio);
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  object-position: var(--photo-focus);
+}
+.match button {
+  align-self: stretch;
+}
+
+@media (max-width: 767px) {
+  .page {
+    --partner-chrome: 164px;
+    padding-block: 20px;
+  }
+  .page h1 {
+    font-size: 24px;
+  }
+}

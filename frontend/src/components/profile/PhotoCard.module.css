@@ -1,0 +1,125 @@
+.card {
+  position: relative;
+  aspect-ratio: var(--photo-ratio);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--lavender);
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--photo-focus);
+}
+.clickable {
+  cursor: pointer;
+}
+.profileButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Dots and arrows sit above the details overlay, which would otherwise dim them and catch their clicks. */
+.dots {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 4px;
+}
+.dots span {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.5);
+}
+.dots .activeDot {
+  background: var(--surface);
+}
+.photoNav {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.75);
+  color: var(--text);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.photoNav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.photoPrev {
+  left: 12px;
+}
+.photoNext {
+  right: 12px;
+}
+
+/* Details over the bottom of the photo, on a dark fade so the white text stays readable. */
+.info {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 56px 20px 20px;
+  background: linear-gradient(to bottom, transparent, rgb(20 16 28 / 0.55) 32%, rgb(20 16 28 / 0.85));
+  color: white;
+}
+.info h2 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+.details,
+.bio {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.88);
+}
+.bio {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+/* At most two rows of tags, so long lists never push the details over the face. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 62px;
+  overflow: hidden;
+}
+.tags span {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(4px);
+  font-size: 12px;
+  line-height: 18px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

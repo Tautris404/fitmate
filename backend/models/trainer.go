@@ -29,6 +29,10 @@ type TrainerListItem struct {
 	PreferredWorkoutTimes []PreferredWorkoutTime `json:"preferred_workout_times"`
 	AverageRating         float64                `json:"average_rating"`
 	ReviewCount           int                    `json:"review_count"`
+	// Liked is true when the user who requested the list has liked this trainer.
+	Liked bool `json:"liked"`
+	// MyReviewID is the requesting user's review of this trainer, or null if they have none.
+	MyReviewID *uint `json:"my_review_id"`
 }
 
 type TrainerListResponse struct {

@@ -5,6 +5,8 @@ type Review struct {
 	AuthorName string `json:"author_name"`
 	Comment    string `json:"comment"`
 	Rating     uint   `json:"rating"`
+	// IsMine is true when the review was written by the user who requested it.
+	IsMine bool `json:"is_mine"`
 }
 
 type ReviewPostRequest struct {

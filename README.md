@@ -90,21 +90,27 @@ Install **Git** and **Docker Desktop**. Start Docker Desktop before running the 
 
    Open `.env` and configure the database credentials, ports and token settings. `JWT_SECRET` must contain at least 32 bytes.
 
-3. **Build and start the API and database:**
+3. **Build and start the frontend, API and database:**
 
    ```powershell
    docker compose up --build -d
    ```
 
-   Run this command from the repository root. Docker builds the Go backend and starts both containers in the background. The first build may take a few minutes.
+   Run this command from the repository root. Docker builds the React frontend and Go backend, then starts Nginx, the API and PostgreSQL in the background. The first build may take a few minutes.
 
    On the first database startup, the SQL files in `backend/database/migrations` create the schema and insert the initial data. Initialization runs only when the database volume is empty.
 
-4. **Access the API:**
+4. **Open the application:**
+
+   Open `http://localhost:8081` (or the `UI_PORT` configured in `.env`). React routes work when opened directly or refreshed. Nginx forwards `/api/*` to the backend without the `/api` prefix and serves `/uploads/*` through the backend. No local Node.js or Go installation is required for Docker.
+
+   **Access the API directly:**
 
    Open `http://localhost:<API_PORT>/gyms` in a browser or Postman, replacing `<API_PORT>` with the value configured in `.env`.
 
-After changing backend code, run `docker compose up --build -d` again to rebuild it.
+After changing frontend or backend code, run `docker compose up --build -d` again to rebuild it.
+
+The 100 seed users each have two photos (`test-user-<id>-1.jpg` and `-2.jpg`), stored in `backend/database/seed-images` (Unsplash photos, credits in `CREDITS.md` there). On every start the backend copies any of them that are missing into the uploads volume; photos uploaded through the API are never overwritten.
 
 To stop the project:
 
@@ -114,7 +120,70 @@ docker compose down
 
 The database and uploaded images remain stored in Docker volumes.
 
+## React Frontend
+
+The frontend uses React, TypeScript, React Router and CSS Modules. It follows the same broad organization as the Eneba UI: page code stays together, reusable parts live in `components`, API requests in `services`, and sessions in `state`.
+
+```text
+frontend/
+  Dockerfile                # Node build, then Nginx serving static files
+  nginx.conf                # React routes, API and uploads proxy
+  src/
+    components/
+      account/              # Account type, credentials and initial photos
+      layout/               # Header, footer and MainLayout
+      profile/              # Shared profile fields, photo UI and selectors
+      reviews/              # Review list, editor and reviews dialog
+      ui/                   # Buttons/styles, dropdown, calendar, modal, pagination
+    hooks/                  # Shared popup, photo preview and photo editing logic
+    pages/
+      admin/
+        users/              # User management pages, dialogs and hooks
+        gyms/               # Gym management pages, dialogs and hooks
+      auth/
+        login/              # Login page and its logic
+        register/           # Registration page and its logic
+      home/
+      partners/
+      profile/
+      trainers/
+    services/               # HTTP calls and response handling
+    state/                  # Session persistence and token refresh
+    styles/                 # Global colors, sizes, fonts and transitions
+    types/                  # API request and response types
+    utils/                  # Form data, validation, dates and multipart bodies
+    App.tsx                 # Routes
+    main.tsx                # React entry point
+```
+
+`ProfileFormFields` composes the shared profile, preferences, specialization, gym and workout-time sections. Registration and administrator account creation share `components/account` and `utils/registrationForm.ts`. Profile updates use `utils/profileForm.ts`; multipart requests share `utils/requestBodies.ts`. Photo editing is shared through `hooks/useEditPhotos.ts`. Page-specific hooks remain alongside their pages. The project avoids unused locals and parameters through TypeScript checks.
+
+Registration sends `multipart/form-data`: `data` contains JSON and `images` contains 1–6 files. Specializations are loaded from `GET /specializations`. `GET /gyms` uses the session token when available and returns the user's gyms first, then the rest; trainer browsing selects the first returned gym without an additional profile request. Profile editing and administrator forms use the same fields and selectors.
+
+Registration logs in through `POST /auth/login` after account creation. `state/session.ts` persists tokens and email under `fitmate.session` in localStorage. Passwords and form data are not persisted. Protected API calls refresh expired access tokens and store rotated refresh tokens.
+
+For local development with hot reload, install Node.js 22.12+ (or a supported newer release), start the Docker services, then run:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Use the Vite address printed in the terminal. Vite proxies `/api` and `/uploads` to `http://127.0.0.1:8080`; set `API_PROXY_TARGET` in `frontend/.env` if the backend port differs. The Docker UI uses port 8081 by default, so it can run alongside Vite. Docker uses same-origin requests through Nginx and does not need `VITE_API_BASE_URL`.
+
+To check the frontend build:
+
+```powershell
+cd frontend
+npm run build
+```
+
+API requests can be checked with the Postman collection described below. Keep `backend/tests/fixtures/profile.png`: the collection uses it for image uploads.
+
 ## API Documentation
+
+Database seed data and API enum values use English: genders are `male`, `female`, `other`; partner gender preference also accepts `all`; role names are `athlete`, `trainer`, `administrator`; swipe actions are `like` and `dislike`. Numeric role IDs remain 1, 2 and 3.
 
 The [OpenAPI specification](docs/fitmate-api.yaml) describes the implemented endpoints, request bodies, responses and access restrictions.
 

@@ -1,6 +1,11 @@
 package services
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+
+	"fitmate/backend/models"
+)
 
 var (
 	ErrLogoutFailed                    = errors.New("failed to log out")
@@ -42,7 +47,7 @@ var (
 	ErrExperienceYearsInvalid          = errors.New("experience years are invalid")
 	ErrPasswordHashFailed              = errors.New("failed to hash password")
 	ErrFailedToCreateUser              = errors.New("failed to create user")
-	ErrImageCountInvalid               = errors.New("must upload between 1 and 10 images")
+	ErrImageCountInvalid               = fmt.Errorf("must upload between 1 and %d images", models.MaxProfileImages)
 	ErrInvalidCredentials              = errors.New("invalid email or password")
 	ErrLoginFailed                     = errors.New("failed to log in")
 	ErrTokenGenerationFailed           = errors.New("failed to generate token")

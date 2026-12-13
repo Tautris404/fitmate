@@ -1,0 +1,116 @@
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.photos {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--lavender);
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 50vh, 420px);
+  object-fit: contain;
+  object-position: var(--photo-focus);
+  border-radius: var(--radius-sm);
+}
+.photoNav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--primary);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: background-color var(--ui-transition), opacity var(--ui-transition);
+}
+.photoNav:enabled:hover {
+  background: var(--lavender);
+}
+.photoNav:disabled {
+  opacity: .4;
+  cursor: default;
+}
+.previous {
+  left: 12px;
+}
+.next {
+  right: 12px;
+}
+.photoCount {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 12px;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.badge,
+.tags li {
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--primary);
+  background: var(--lavender);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.section {
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+.section h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.section p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tags,
+.list {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tags {
+  flex-wrap: wrap;
+}
+.list {
+  flex-direction: column;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.list li {
+  display: flex;
+  flex-direction: column;
+}
+.list strong {
+  color: var(--text);
+}

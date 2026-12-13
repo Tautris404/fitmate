@@ -3,9 +3,9 @@ info:
   title: FitMate API
   version: 1.0.0
   description: |-
-    Contract for the currently implemented Go backend: all 30 registered API operations, plus public image GET/HEAD operations.
+    Contract for the currently implemented Go backend: all 31 registered API operations, plus public image GET/HEAD operations.
 
-    JWT role_id values: 1 = athlete (atletas), 2 = trainer (treneris), 3 = administrator (administratorius). Protected operations use Authorization: Bearer <access_token>. Role restrictions are stated per operation and in x-roles. Middleware validates the HS256 signature and expiry, but does not check refresh tokens or account existence.
+    JWT role_id values: 1 = athlete (athlete), 2 = trainer (trainer), 3 = administrator (administrator). Protected operations use Authorization: Bearer <access_token>. Role restrictions are stated per operation and in x-roles. Middleware validates the HS256 signature and expiry, but does not check refresh tokens or account existence.
 
     Successful API responses use application/json. Handler/middleware errors use text/plain; charset=utf-8 with a trailing newline. JSON handlers ignore unknown fields and do not enforce the Content-Type header. Multipart requests need a multipart/form-data boundary.
 
@@ -25,6 +25,7 @@ tags:
   - name: User images
   - name: Athletes
   - name: Gyms
+  - name: Specializations
   - name: Trainers
   - name: Reviews
   - name: Swipes
@@ -32,12 +33,35 @@ tags:
 security:
   - bearerAuth: []
 paths:
+  /specializations:
+    get:
+      tags:
+        - Specializations
+      summary: List available trainer specializations
+      description: Public lookup for registration and profile editing. Results are ordered by ID.
+      operationId: getSpecializations
+      security: []
+      responses:
+        '200':
+          description: Available specializations, or an empty array when none exist.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Specialization'
+        '500':
+          description: Failed to load specializations.
+          content:
+            text/plain:
+              schema:
+                type: string
   /auth/register:
     post:
       tags:
         - Authentication
       summary: Register an athlete or trainer
-      description: Create an account, the matching profile, associations and 1-10 images. Returns message only;
+      description: Create an account, the matching profile, associations and 1-6 images. Returns message only;
         does not log in the new user.
       operationId: register
       x-roles: []
@@ -71,7 +95,7 @@ paths:
       security: []
       requestBody:
         $ref: '#/components/requestBodies/Registration'
-      x-max-request-bytes: 52428800
+      x-max-request-bytes: 63963136
   /auth/login:
     post:
       tags:
@@ -279,7 +303,7 @@ paths:
           $ref: '#/components/responses/InternalServerError'
       requestBody:
         $ref: '#/components/requestBodies/Registration'
-      x-max-request-bytes: 52428800
+      x-max-request-bytes: 63963136
   /users/me:
     get:
       tags:
@@ -734,10 +758,13 @@ paths:
         - Athletes
       summary: Get a filtered athlete swipe feed
       description: 'Up to 20 full public profiles in a stable randomized order for the seed. Filters come only from
-        the caller''s saved athlete_profile (min_age/max_age/preferred_gender/min_experience/max_experience). Excludes
+        the caller''s saved profile: athlete_profile (min_age/max_age/preferred_gender/min_experience/max_experience),
+        gyms and preferred workout times. If the caller has gyms, only athletes sharing at least one gym are returned;
+        with no gyms, athletes of every gym are returned. Likewise, if the caller has workout times, only athletes with
+        a time on the same day that overlaps one of them are returned; with none, every athlete is returned. Excludes
         the caller and all athletes already swiped by them, regardless of action. Query filters/limit are not supported.
         First call without parameters; continue with seed and next_after_id. Stop at has_more=false. Restart without
-        seed/after_id when preferences change. Allowed roles: athlete.'
+        seed/after_id when preferences, gyms or workout times change. Allowed roles: athlete.'
       operationId: listAthletes
       x-roles:
         - athlete
@@ -779,7 +806,7 @@ paths:
       tags:
         - Gyms
       summary: List gyms
-      description: All gyms ordered by ID; no pagination.
+      description: All gyms without pagination. With a valid Bearer token, the user's gyms appear first, followed by remaining gyms. Both groups are ordered by ID. Without a token, all gyms are ordered by ID. An invalid or expired supplied token returns 401.
       operationId: listGyms
       x-roles: []
       responses:
@@ -791,9 +818,13 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Gym'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '500':
           $ref: '#/components/responses/InternalServerError'
-      security: []
+      security:
+        - {}
+        - bearerAuth: []
     post:
       tags:
         - Gyms
@@ -1039,9 +1070,9 @@ paths:
       tags:
         - Trainers
       summary: Get reviews about a trainer
-      description: 'Newest created_at first, then review ID descending. No pagination. A valid integer ID of an
-        unknown/non-trainer user returns 200 [] because profile existence is not checked. Allowed roles: athlete,
-        trainer.'
+      description: 'The caller''s own reviews first (is_mine=true), then newest created_at first, then review ID
+        descending. No pagination. A valid integer ID of an unknown/non-trainer user returns 200 [] because profile
+        existence is not checked. Allowed roles: athlete, trainer.'
       operationId: getTrainerReviews
       x-roles:
         - athlete
@@ -1061,6 +1092,50 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+      parameters:
+        - $ref: '#/components/parameters/TrainerID'
+  /trainers/{trainerId}/likes:
+    post:
+      tags:
+        - Trainers
+      summary: Like a trainer
+      description: 'Record that the calling athlete likes the trainer by opening a chat of type trainer between them
+        (chats table), so they can message each other. A like cannot be removed or repeated: a second like of the same
+        trainer returns 409. Shown as liked=true in GET /gyms/{id}/trainers. Allowed roles: athlete.'
+      operationId: likeTrainer
+      x-roles:
+        - athlete
+      responses:
+        '201':
+          description: Trainer liked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+              examples:
+                liked:
+                  value:
+                    message: trainer liked successfully
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TrainerNotFound'
+        '409':
+          description: The athlete already liked this trainer.
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/TextError'
+              examples:
+                error1:
+                  value: |
+                    trainer already liked
         '500':
           $ref: '#/components/responses/InternalServerError'
       parameters:
@@ -1128,7 +1203,8 @@ paths:
       tags:
         - Reviews
       summary: Get a review
-      description: 'Return review ID, author name, comment and rating. Allowed roles: athlete, trainer.'
+      description: 'Return review ID, author name, comment, rating and is_mine (whether the caller wrote it). Allowed
+        roles: athlete, trainer.'
       operationId: getReviewById
       x-roles:
         - athlete
@@ -1248,8 +1324,8 @@ paths:
       tags:
         - Swipes
       summary: Like or skip an athlete
-      description: 'Swiper ID comes only from the token. Self-swipes and non-athlete targets are rejected. A patinka
-        with a reverse patinka sets match=true and creates/reuses a match chat in the same transaction. Skip/one-sided
+      description: 'Swiper ID comes only from the token. Self-swipes and non-athlete targets are rejected. A like
+        with a reverse like sets match=true and creates/reuses a match chat in the same transaction. Skip/one-sided
         like returns match=false. A pair choice cannot be repeated/overwritten. Swiped athletes disappear from the
         caller''s feed. No swipe ID is returned. A deleted/missing swiper record currently maps to 500. Allowed
         roles: athlete.'
@@ -1571,8 +1647,8 @@ components:
   requestBodies:
     Registration:
       required: true
-      description: 'multipart/form-data: data is a JSON TEXT field; images contains 1-10 repeated file parts. Whole
-        request maximum: 50 MiB (52428800 bytes). Do not send the JSON as the entire request body.'
+      description: 'multipart/form-data: data is a JSON TEXT field; images contains 1-6 repeated file parts. Whole
+        request maximum: 61 MiB (63963136 bytes). Do not send the JSON as the entire request body.'
       content:
         multipart/form-data:
           schema:
@@ -1585,7 +1661,7 @@ components:
     SingleImage:
       required: true
       description: 'Exactly one image file named images. Whole request limit: 11 MiB (11534336 bytes). Individual
-        file limit: 10 MiB. At most 10 images per profile. Invalid/oversized individual images or the profile count
+        file limit: 10 MiB. At most 6 images per profile. Invalid/oversized individual images or the profile count
         limit return 422; whole request overflow returns 413.'
       content:
         multipart/form-data:
@@ -1612,7 +1688,7 @@ components:
             athlete:
               value:
                 first_name: Jonas
-                gender: vyras
+                gender: male
                 bio: Ieskau sporto partnerio.
                 gym_ids:
                   - 1
@@ -1627,13 +1703,13 @@ components:
                   experience_years: 3
                   min_age: 0
                   max_age: 100
-                  preferred_gender: visi
+                  preferred_gender: all
                   min_experience: 0
                   max_experience: 100
             trainer:
               value:
                 first_name: Lukas
-                gender: vyras
+                gender: male
                 bio: Asmenines treniruotes.
                 gym_ids:
                   - 1
@@ -1655,7 +1731,7 @@ components:
             athlete:
               value:
                 first_name: Jonas
-                gender: vyras
+                gender: male
                 bio: Ieskau sporto partnerio.
                 gym_ids:
                   - 1
@@ -1670,14 +1746,14 @@ components:
                   experience_years: 3
                   min_age: 0
                   max_age: 100
-                  preferred_gender: visi
+                  preferred_gender: all
                   min_experience: 0
                   max_experience: 100
                 password: NewTestas123!
             trainer:
               value:
                 first_name: Lukas
-                gender: vyras
+                gender: male
                 bio: Asmenines treniruotes.
                 gym_ids:
                   - 1
@@ -1866,23 +1942,23 @@ components:
     Gender:
       type: string
       enum:
-        - vyras
-        - moteris
-        - kita
+        - male
+        - female
+        - other
     PreferredGender:
       type: string
       enum:
-        - visi
-        - vyras
-        - moteris
-        - kita
-      description: visi accepts all genders; empty is invalid.
+        - all
+        - male
+        - female
+        - other
+      description: all accepts all genders; empty is invalid.
     RoleName:
       type: string
       enum:
-        - atletas
-        - treneris
-        - administratorius
+        - athlete
+        - trainer
+        - administrator
     UserImage:
       type: object
       properties:
@@ -2249,7 +2325,7 @@ components:
         password: Testas123!
         role: 1
         first_name: Jonas
-        gender: vyras
+        gender: male
         bio: Ieskau sporto partnerio.
         gym_ids:
           - 1
@@ -2264,7 +2340,7 @@ components:
           experience_years: 3
           min_age: 0
           max_age: 100
-          preferred_gender: visi
+          preferred_gender: all
           min_experience: 0
           max_experience: 100
     LoginRequest:
@@ -2521,6 +2597,16 @@ components:
         review_count:
           type: integer
           minimum: 0
+        liked:
+          type: boolean
+          description: True when the caller has a trainer chat with this trainer, i.e. liked them (POST
+            /trainers/{trainerId}/likes).
+        my_review_id:
+          type: integer
+          nullable: true
+          minimum: 1
+          description: ID of the caller's review of this trainer (read it with GET /reviews/{id}), or null when the
+            caller has not reviewed the trainer.
       description: 'Public trainer profile: no gender/email/role. gyms includes all memberships, not only the selected
         gym. Reviews are retrieved separately.'
       required:
@@ -2574,17 +2660,22 @@ components:
           example: Jonas
         comment:
           type: string
-          example: Puikus treneris.
+          example: Puikus trainer.
         rating:
           type: integer
           minimum: 1
           example: 5
           maximum: 5
+        is_mine:
+          type: boolean
+          description: True when the review was written by the caller.
+          example: false
       required:
         - id
         - author_name
         - comment
         - rating
+        - is_mine
     ReviewPostRequest:
       type: object
       properties:
@@ -2631,9 +2722,9 @@ components:
         action:
           type: string
           enum:
-            - patinka
-            - nepatinka
-          example: patinka
+            - like
+            - dislike
+          example: like
       required:
         - target_user_id
         - action
@@ -2645,7 +2736,7 @@ components:
           example: swipe created successfully
         match:
           type: boolean
-          description: True only for mutual patinka; the pair chat exists after successful commit. False for a skip
+          description: True only for mutual like; the pair chat exists after successful commit. False for a skip
             or one-sided like.
       required:
         - message
@@ -2657,8 +2748,8 @@ components:
           type: string
           description: JSON serialized as a required form TEXT field, not a file. x-json-schema points to its object
             contract.
-          example: '{"email":"athlete.new@example.com","password":"Testas123!","role":1,"first_name":"Jonas","gender":"vyras","bio":"Ieskau
-            sporto partnerio.","gym_ids":[1],"preferred_workout_times":[{"day_of_week":1,"start_time":"18:00","end_time":"19:30"}],"athlete_profile":{"date_of_birth":"1998-03-12","height":182,"weight":82.5,"experience_years":3,"min_age":0,"max_age":100,"preferred_gender":"visi","min_experience":0,"max_experience":100}}'
+          example: '{"email":"athlete.new@example.com","password":"Testas123!","role":1,"first_name":"Jonas","gender":"male","bio":"Ieskau
+            sporto partnerio.","gym_ids":[1],"preferred_workout_times":[{"day_of_week":1,"start_time":"18:00","end_time":"19:30"}],"athlete_profile":{"date_of_birth":"1998-03-12","height":182,"weight":82.5,"experience_years":3,"min_age":0,"max_age":100,"preferred_gender":"all","min_experience":0,"max_experience":100}}'
           x-json-schema:
             $ref: '#/components/schemas/RegistrationData'
         images:
@@ -2667,8 +2758,8 @@ components:
             type: string
             format: binary
           minItems: 1
-          maxItems: 10
-          description: Repeat images for 1-10 files. JPEG, PNG or WebP content (JFIF containing JPEG also works).
+          maxItems: 6
+          description: Repeat images for 1-6 files. JPEG, PNG or WebP content (JFIF containing JPEG also works).
             Format is checked by content, not extension. Each file is at most 10 MiB (10485760 bytes) and 60000000
             pixels, with positive dimensions. Saved as JPEG, resized within 1600x1600 preserving aspect ratio, compressed
             to at most 1 MiB.

@@ -17,11 +17,14 @@ func NewGymsRepository(db *pgxpool.Pool) *GymsRepository {
 	return &GymsRepository{db: db}
 }
 
-func (r *GymsRepository) GetGyms(ctx context.Context) ([]models.Gym, error) {
+func (r *GymsRepository) GetGyms(ctx context.Context, userID uint) ([]models.Gym, error) {
 	rows, err := r.db.Query(ctx, `
 		SELECT g.id, g.name, g.address, g.city
 		FROM gyms g
-		ORDER BY g.id`)
+		ORDER BY EXISTS (
+			SELECT 1 FROM user_gyms ug
+			WHERE ug.gym_id = g.id AND ug.user_id = $1
+		) DESC, g.id`, userID)
 	if err != nil {
 		return nil, err
 	}
@@ -56,7 +59,7 @@ func (r *GymsRepository) GetGymByID(ctx context.Context, gymID uint) (models.Gym
 	return gym, nil
 }
 
-func (r *GymsRepository) GetGymTrainers(ctx context.Context, gymID uint, limit, offset int) ([]models.TrainerListItem, int, error) {
+func (r *GymsRepository) GetGymTrainers(ctx context.Context, gymID, viewerID uint, limit, offset int) ([]models.TrainerListItem, int, error) {
 	var total int
 	err := r.db.QueryRow(ctx, `
 		SELECT COUNT(*)
@@ -118,9 +121,20 @@ func (r *GymsRepository) GetGymTrainers(ctx context.Context, gymID uint, limit, 
 				FROM reviews review
 				WHERE review.trainer_user_id = trainer.id
 			), 0) AS average_rating,
-			(SELECT COUNT(*) FROM reviews review WHERE review.trainer_user_id = trainer.id) AS review_count
+			(SELECT COUNT(*) FROM reviews review WHERE review.trainer_user_id = trainer.id) AS review_count,
+			-- Liking a trainer opens a 'trainer' chat between the two users.
+			EXISTS (
+				SELECT 1 FROM chats chat
+				WHERE chat.type = 'trainer'
+					AND LEAST(chat.user1_id, chat.user2_id) = LEAST($4::int, trainer.id)
+					AND GREATEST(chat.user1_id, chat.user2_id) = GREATEST($4::int, trainer.id)
+			) AS liked,
+			(
+				SELECT own.id FROM reviews own
+				WHERE own.author_id = $4 AND own.trainer_user_id = trainer.id
+			) AS my_review_id
 		FROM selected_trainers trainer
-		ORDER BY trainer.id`, gymID, limit, offset)
+		ORDER BY trainer.id`, gymID, limit, offset, viewerID)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -132,7 +146,7 @@ func (r *GymsRepository) GetGymTrainers(ctx context.Context, gymID uint, limit, 
 		if err := rows.Scan(&trainer.ID, &trainer.FirstName, &trainer.Bio,
 			&trainer.WorkExperienceYears, &trainer.Education, &trainer.Specializations,
 			&trainer.Images, &trainer.Gyms, &trainer.PreferredWorkoutTimes,
-			&trainer.AverageRating, &trainer.ReviewCount); err != nil {
+			&trainer.AverageRating, &trainer.ReviewCount, &trainer.Liked, &trainer.MyReviewID); err != nil {
 			return nil, 0, err
 		}
 		trainers = append(trainers, trainer)

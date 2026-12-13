@@ -34,7 +34,8 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 }
 
 func createUserFromRequest(w http.ResponseWriter, r *http.Request, authService *services.AuthService) (uint, bool) {
-	const maxRequestSize = 50 * 1024 * 1024
+	// Up to MaxProfileImages files of 10 MiB each, plus 1 MiB for the JSON data and multipart overhead.
+	const maxRequestSize = models.MaxProfileImages*10*1024*1024 + 1024*1024
 	r.Body = http.MaxBytesReader(w, r.Body, maxRequestSize)
 
 	const maxMemory = 20 * 1024 * 1024

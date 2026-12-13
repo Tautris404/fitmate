@@ -4,6 +4,9 @@ import (
 	"time"
 )
 
+// MaxProfileImages is the maximum number of photos a profile can have.
+const MaxProfileImages = 6
+
 type PreferredWorkoutTime struct {
 	DayOfWeek uint   `json:"day_of_week"`
 	StartTime string `json:"start_time"`

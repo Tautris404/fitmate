@@ -21,12 +21,12 @@ func NewReviewsService(reviewsRepository *repositories.ReviewsRepository) *Revie
 	return &ReviewsService{reviewsRepository: reviewsRepository}
 }
 
-func (s *ReviewsService) GetReviewByID(ctx context.Context, reviewID uint) (models.Review, error) {
+func (s *ReviewsService) GetReviewByID(ctx context.Context, reviewID, viewerID uint) (models.Review, error) {
 	if err := validateReviewID(reviewID); err != nil {
 		return models.Review{}, ErrReviewNotFound
 	}
 
-	review, err := s.reviewsRepository.GetReviewByID(ctx, reviewID)
+	review, err := s.reviewsRepository.GetReviewByID(ctx, reviewID, viewerID)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return models.Review{}, ErrReviewNotFound

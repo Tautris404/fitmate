@@ -31,7 +31,7 @@ func (r *SwipesRepository) CreateSwipe(ctx context.Context, swiperID uint, swipe
 		return false, err
 	}
 	var matched bool
-	if swipe.Action == "patinka" {
+	if swipe.Action == "like" {
 		matched, err = createChatForMutualLike(ctx, tx, swiperID, swipe.TargetUserID)
 		if err != nil {
 			return false, err
@@ -87,7 +87,7 @@ func hasReverseLike(ctx context.Context, tx pgx.Tx, swiperID, targetID uint) (bo
 	err := tx.QueryRow(ctx, `
 		SELECT EXISTS (
 			SELECT 1 FROM swipes
-			WHERE swiper_user_id = $1 AND target_user_id = $2 AND action = 'patinka'
+			WHERE swiper_user_id = $1 AND target_user_id = $2 AND action = 'like'
 		)`, targetID, swiperID).Scan(&liked)
 	return liked, err
 }

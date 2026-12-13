@@ -25,6 +25,14 @@ func main() {
 	if err := os.MkdirAll("uploads", 0755); err != nil {
 		log.Fatal(err)
 	}
+	// Photos for the seed users in database/migrations/002_insert_test_data.sql.
+	copied, err := storage.CopySeedImages("database/seed-images", "uploads")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if copied > 0 {
+		log.Printf("copied %d seed images to uploads", copied)
+	}
 
 	authRepository := repositories.NewAuthRepository(db)
 	imageStorage := storage.NewImageStorage("uploads")
@@ -51,6 +59,10 @@ func main() {
 	gymsService := services.NewGymsService(gymsRepository)
 	gymsHandler := handlers.NewGymsHandler(gymsService)
 
+	specializationsRepository := repositories.NewSpecializationsRepository(db)
+	specializationsService := services.NewSpecializationsService(specializationsRepository)
+	specializationsHandler := handlers.NewSpecializationsHandler(specializationsService)
+
 	trainersRepository := repositories.NewTrainersRepository(db)
 	trainersService := services.NewTrainersService(trainersRepository)
 	trainersHandler := handlers.NewTrainersHandler(trainersService)
@@ -65,6 +77,7 @@ func main() {
 	routes.RegisterAthletesRoutes(mux, athletesHandler, authMiddleware)
 	routes.RegisterSwipesRoutes(mux, swipesHandler, authMiddleware)
 	routes.RegisterGymsRoutes(mux, gymsHandler, authMiddleware)
+	routes.RegisterSpecializationsRoutes(mux, specializationsHandler)
 	routes.RegisterTrainersRoutes(mux, trainersHandler, authMiddleware)
 	routes.RegisterReviewsRoutes(mux, reviewsHandler, authMiddleware)
 	mux.Handle("/uploads/", http.StripPrefix("/uploads/", http.FileServer(http.Dir("uploads"))))

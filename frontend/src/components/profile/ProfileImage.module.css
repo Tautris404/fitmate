@@ -1,0 +1,6 @@
+.imageFallback {
+  display: grid;
+  place-items: center;
+  background: var(--lavender);
+  color: var(--primary);
+}

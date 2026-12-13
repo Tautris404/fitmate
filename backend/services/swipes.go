@@ -77,7 +77,7 @@ func validateSwipeParticipants(swiperID, targetID uint) error {
 }
 
 func validateSwipeAction(action string) error {
-	if action != "patinka" && action != "nepatinka" {
+	if action != "like" && action != "dislike" {
 		return ErrSwipeActionInvalid
 	}
 	return nil

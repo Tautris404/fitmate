@@ -1,0 +1,125 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-block: 64px 80px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+.heroText h1 {
+  margin: 0;
+  font-size: 52px;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+.heroText > p {
+  margin: 20px 0 0;
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: var(--card-padding);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  list-style: none;
+}
+.highlights li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.highlights li + li {
+  padding-top: 16px;
+  border-top: 1px solid var(--divider);
+}
+.highlights strong,
+.step strong {
+  font-size: 15px;
+}
+.highlights p,
+.step p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: var(--radius-sm);
+  background: var(--lavender);
+  color: var(--primary);
+}
+.steps h2 {
+  margin: 0 0 24px;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--card-padding);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.step p {
+  margin: 0;
+}
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 767px) {
+  .page {
+    gap: 40px;
+    padding-block: 32px 48px;
+  }
+  .heroText h1 {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+  .heroText > p {
+    font-size: 16px;
+  }
+  .cta {
+    flex-direction: column;
+  }
+  .steps h2 {
+    font-size: 24px;
+  }
+  .steps ol {
+    grid-template-columns: 1fr;
+  }
+}
