@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#ededed" stroke="#ededed"/>
+<rect x="16" y="16" width="343" height="444" rx="6" fill="white" stroke="#555"/>
+<line x1="310" y1="53" x2="322" y2="65" stroke="#555"/>
+<line x1="322" y1="53" x2="310" y2="65" stroke="#555"/>
+<rect x="294" y="37" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="37" y="135" width="301" height="48" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="225" width="301" height="48" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="315" width="301" height="48" rx="3" fill="white" stroke="#777"/>
+<rect x="84.796875" y="391" width="97.25" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="194.046875" y="391" width="143.953125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<text x="37" y="62.87608910891089" font-family="Arial,sans-serif" font-size="23.42079207920792" font-weight="700" fill="#222">Edit</text>
+<text x="37" y="92.15207920792079" font-family="Arial,sans-serif" font-size="23.42079207920792" font-weight="700" fill="#222">gym</text>
+<text x="37" y="120.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Name</text>
+<text x="37" y="210.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Address</text>
+<text x="37" y="300.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">City</text>
+<text x="110.171875" y="420.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Cancel</text>
+<text x="218.5234375" y="420.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Save changes</text>
+<line x1="310" y1="53" x2="322" y2="65" stroke="#555"/>
+<line x1="322" y1="53" x2="310" y2="65" stroke="#555"/>
+</svg>

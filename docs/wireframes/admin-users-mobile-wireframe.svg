@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="375" height="77" rx="0" fill="#f5f5f5" stroke="#aaa"/>
+<rect x="315" y="16" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<line x1="328" y1="32.0" x2="346" y2="32.0" stroke="#555"/>
+<line x1="328" y1="38.0" x2="346" y2="38.0" stroke="#555"/>
+<line x1="328" y1="44.0" x2="346" y2="44.0" stroke="#555"/>
+<rect x="201.59375" y="105" width="157.40625" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="16" y="177" width="343" height="1200" rx="5" fill="white" stroke="#999"/>
+<rect x="182.46875" y="212" width="76.828125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="267.296875" y="212" width="70.703125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="182.46875" y="321" width="76.828125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="267.296875" y="321" width="70.703125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="182.46875" y="430" width="76.828125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="267.296875" y="430" width="70.703125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="182.46875" y="539" width="76.828125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="267.296875" y="539" width="70.703125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="182.46875" y="648" width="76.828125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="267.296875" y="648" width="70.703125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="182.46875" y="757" width="76.828125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="267.296875" y="757" width="70.703125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<text x="16" y="39.75" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#222">FitMate.</text>
+<text x="16" y="132.649875" font-family="Arial,sans-serif" font-size="24.88491379310345" font-weight="700" fill="#222">Users</text>
+<text x="241.296875" y="134.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Create user</text>
+<text x="37" y="211.05" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">James</text>
+<text x="37" y="234.31" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">athlete1@fitmate.test</text>
+<text x="37" y="258.57" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#222">Athlete</text>
+<text x="207.6328125" y="241.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Edit</text>
+<text x="281.3984375" y="241.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Delete</text>
+<text x="37" y="320.05" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">Olivia</text>
+<text x="37" y="343.31" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">athlete2@fitmate.test</text>
+<text x="37" y="367.57" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#222">Athlete</text>
+<text x="207.6328125" y="350.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Edit</text>
+<text x="281.3984375" y="350.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Delete</text>
+<text x="37" y="429.05" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">William</text>
+<text x="37" y="452.31" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">athlete3@fitmate.test</text>
+<text x="37" y="476.57" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#222">Athlete</text>
+<text x="207.6328125" y="459.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Edit</text>
+<text x="281.3984375" y="459.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Delete</text>
+<text x="37" y="538.05" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">Amelia</text>
+<text x="37" y="561.31" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">athlete4@fitmate.test</text>
+<text x="37" y="585.57" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#222">Athlete</text>
+<text x="207.6328125" y="568.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Edit</text>
+<text x="281.3984375" y="568.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Delete</text>
+<text x="37" y="647.05" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">Oliver</text>
+<text x="37" y="670.31" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">athlete5@fitmate.test</text>
+<text x="37" y="694.57" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#222">Athlete</text>
+<text x="207.6328125" y="677.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Edit</text>
+<text x="281.3984375" y="677.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Delete</text>
+<text x="37" y="756.05" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">Alex</text>
+<text x="37" y="779.31" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">athlete6@fitmate.test</text>
+<text x="37" y="803.57" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#222">Athlete</text>
+<text x="207.6328125" y="786.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Edit</text>
+<text x="281.3984375" y="786.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Delete</text>
+</svg>

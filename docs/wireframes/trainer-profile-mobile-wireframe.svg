@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="315" y="16" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="16" y="173" width="343" height="488.921875" rx="5" fill="white" stroke="#999"/>
+<rect x="37" y="194" width="76" height="101.328125" rx="3" fill="#f5f5f5" stroke="#aaa"/>
+<line x1="37" y1="194" x2="113" y2="295.328125" stroke="#aaa"/>
+<line x1="113" y1="194" x2="37" y2="295.328125" stroke="#aaa"/>
+<text x="60.75" y="247.10977678571427" font-family="Arial,sans-serif" font-size="10.857142857142858" font-weight="400" fill="#222">Photo</text>
+<rect x="37" y="311.328125" width="301" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="16" y="685.921875" width="343" height="221" rx="5" fill="white" stroke="#999"/>
+<rect x="37" y="755.921875" width="153.390625" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="37" y="827.921875" width="43.5" height="58" rx="3" fill="#f5f5f5" stroke="#aaa"/>
+<line x1="37" y1="827.921875" x2="80.5" y2="885.921875" stroke="#aaa"/>
+<line x1="80.5" y1="827.921875" x2="37" y2="885.921875" stroke="#aaa"/>
+<rect x="88.5" y="827.921875" width="43.5" height="58" rx="3" fill="#f5f5f5" stroke="#aaa"/>
+<line x1="88.5" y1="827.921875" x2="132.0" y2="885.921875" stroke="#aaa"/>
+<line x1="132.0" y1="827.921875" x2="88.5" y2="885.921875" stroke="#aaa"/>
+<text x="16" y="39.75" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#222">FitMate.</text>
+<text x="16" y="132.84" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#222">My profile</text>
+<text x="129" y="206.22625" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#222">Personal trainer</text>
+<text x="129" y="253.40625" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#222">George</text>
+<text x="129" y="285.96625" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">trainer1@fitmate.test</text>
+<text x="150.75" y="340.508125" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Edit profile</text>
+<text x="37" y="397.248125" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#222">Helping clients build strength and muscle</text>
+<text x="37" y="417.248125" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#222">in London.</text>
+<text x="37" y="502.971875" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">7 years</text>
+<text x="182.296875" y="502.971875" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">Strength training,</text>
+<text x="182.296875" y="521.721875" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">Muscle building,</text>
+<text x="182.296875" y="540.471875" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#222">Personal training</text>
+<text x="37" y="616.361875" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Central Fitness London · 1 Fitness Street</text>
+<text x="37" y="727.5457535046729" font-family="Arial,sans-serif" font-size="23.705607476635514" font-weight="700" fill="#222">Profile photos</text>
+<text x="75.1953125" y="785.101875" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Edit photos</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#ededed" stroke="#ededed"/>
+<rect x="16" y="16" width="328" height="2817.28125" rx="6" fill="white" stroke="#555"/>
+<line x1="295" y1="53" x2="307" y2="65" stroke="#555"/>
+<line x1="307" y1="53" x2="295" y2="65" stroke="#555"/>
+<rect x="279" y="37" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="57" y="174" width="13" height="13" rx="3" fill="white" stroke="#777"/>
+<rect x="206" y="174" width="13" height="13" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="332" width="286" height="48" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="422" width="286" height="48" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="512" width="286" height="48" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="681" width="286" height="48" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="771" width="286" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<text x="37" y="63.318674812030075" font-family="Arial,sans-serif" font-size="23.929511278195488" font-weight="700" fill="#222">Create</text>
+<text x="37" y="93.23056390977445" font-family="Arial,sans-serif" font-size="23.929511278195488" font-weight="700" fill="#222">user</text>
+<text x="37" y="122.92" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Account type</text>
+<text x="37" y="159.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Athlete</text>
+<text x="186" y="159.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Personal trainer</text>
+<text x="37" y="281.92" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Account details</text>
+<text x="37" y="317.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Email</text>
+<text x="37" y="407.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Password</text>
+<text x="37" y="497.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Confirm password</text>
+<text x="37" y="630.92" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Your profile</text>
+<text x="37" y="666.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">First name</text>
+<text x="37" y="756.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Gender</text>
+<text x="136.0" y="800.18" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#222">Select gender</text>
+<text x="37" y="846.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Date of birth</text>
+<line x1="295" y1="53" x2="307" y2="65" stroke="#555"/>
+<line x1="307" y1="53" x2="295" y2="65" stroke="#555"/>
+</svg>

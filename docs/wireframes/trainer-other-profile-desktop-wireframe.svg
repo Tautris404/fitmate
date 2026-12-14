@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1440" height="1000" rx="0" fill="#ededed" stroke="#ededed"/>
+<rect x="365" y="32" width="680" height="1076.765625" rx="6" fill="white" stroke="#555"/>
+<line x1="988" y1="77" x2="1000" y2="89" stroke="#555"/>
+<line x1="1000" y1="77" x2="988" y2="89" stroke="#555"/>
+<rect x="972" y="61" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="394" y="133" width="622" height="420" rx="3" fill="#f5f5f5" stroke="#aaa"/>
+<line x1="394" y1="133" x2="1016" y2="553" stroke="#aaa"/>
+<line x1="1016" y1="133" x2="394" y2="553" stroke="#aaa"/>
+<text x="686.25" y="348.18" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#222">Photo</text>
+<rect x="406" y="323" width="40" height="40" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="964" y="323" width="40" height="40" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="785.421875" y="577" width="230.578125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<text x="394" y="87.38" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#222">Isla</text>
+<text x="682.5078125" y="526.44" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">1 / 2</text>
+<text x="394" y="593.90375" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">Personal trainer</text>
+<text x="856.2109375" y="606.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">5.0 · 1 review</text>
+<text x="394" y="683.92" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">About</text>
+<text x="394" y="717.92" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#222">Offering functional and mobility training in Manchester.</text>
+<text x="394" y="790.1075" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Coaching experience</text>
+<text x="394" y="824.1075" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#222">12 years</text>
+<text x="394" y="896.295" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Specializations</text>
+<text x="394" y="927.685" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">Functional training</text>
+<text x="537.71875" y="927.685" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">Mobility training</text>
+<text x="665.671875" y="927.685" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">Posture improvement</text>
+<text x="394" y="1012.091875" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Gyms</text>
+<line x1="988" y1="77" x2="1000" y2="89" stroke="#555"/>
+<line x1="1000" y1="77" x2="988" y2="89" stroke="#555"/>
+</svg>

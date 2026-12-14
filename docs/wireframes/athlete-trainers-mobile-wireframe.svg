@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="375" height="77" rx="0" fill="#f5f5f5" stroke="#aaa"/>
+<rect x="315" y="16" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<line x1="328" y1="32.0" x2="346" y2="32.0" stroke="#555"/>
+<line x1="328" y1="38.0" x2="346" y2="38.0" stroke="#555"/>
+<line x1="328" y1="44.0" x2="346" y2="44.0" stroke="#555"/>
+<rect x="16" y="153" width="343" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="16" y="225" width="343" height="457.328125" rx="5" fill="white" stroke="#999"/>
+<rect x="16" y="225" width="343" height="457.328125" rx="3" fill="#f5f5f5" stroke="#aaa"/>
+<line x1="16" y1="225" x2="359" y2="682.328125" stroke="#aaa"/>
+<line x1="359" y1="225" x2="16" y2="682.328125" stroke="#aaa"/>
+<text x="168.75" y="458.8440625" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#222">Photo</text>
+<rect x="28" y="435.65625" width="36" height="36" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="311" y="435.65625" width="36" height="36" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="36" y="479.078125" width="92.28125" height="36" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="36" y="523.078125" width="170.46875" height="19.5" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="16" y="694.328125" width="167.625" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="191.625" y="694.328125" width="167.375" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="16" y="766.328125" width="343" height="457.328125" rx="5" fill="white" stroke="#999"/>
+<rect x="16" y="766.328125" width="343" height="457.328125" rx="3" fill="#f5f5f5" stroke="#aaa"/>
+<line x1="16" y1="766.328125" x2="359" y2="1223.65625" stroke="#aaa"/>
+<line x1="359" y1="766.328125" x2="16" y2="1223.65625" stroke="#aaa"/>
+<text x="16" y="39.75" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#222">FitMate.</text>
+<text x="16" y="121.96918826219512" font-family="Arial,sans-serif" font-size="24.102515243902438" font-weight="700" fill="#222">Find a trainer</text>
+<text x="58.0" y="182.18" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#222">Central Fitness London · 1 Fitness Street</text>
+<text x="40.890625" y="504.5308928571429" font-family="Arial,sans-serif" font-size="23.508928571428573" font-weight="700" fill="#222">George</text>
+<text x="78.234375" y="537.638125" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">4.5 · 2 reviews</text>
+<text x="36" y="564.638125" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">Helping clients build strength and muscle in London.</text>
+<text x="36" y="610.768125" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Strength training</text>
+<text x="156.34375" y="610.768125" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Muscle building</text>
+<text x="36" y="644.768125" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Personal training</text>
+<text x="45.0625" y="723.508125" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Edit your review</text>
+<text x="256.8125" y="723.508125" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Liked</text>
+</svg>

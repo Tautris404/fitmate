@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="375" height="77" rx="0" fill="#f5f5f5" stroke="#aaa"/>
+<rect x="315" y="16" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<line x1="328" y1="32.0" x2="346" y2="32.0" stroke="#555"/>
+<line x1="328" y1="38.0" x2="346" y2="38.0" stroke="#555"/>
+<line x1="328" y1="44.0" x2="346" y2="44.0" stroke="#555"/>
+<rect x="16" y="141.796875" width="343" height="457.328125" rx="5" fill="white" stroke="#999"/>
+<rect x="16" y="141.796875" width="343" height="457.328125" rx="3" fill="#f5f5f5" stroke="#aaa"/>
+<line x1="16" y1="141.796875" x2="359" y2="599.125" stroke="#aaa"/>
+<line x1="359" y1="141.796875" x2="16" y2="599.125" stroke="#aaa"/>
+<text x="168.75" y="375.6409375" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#222">Photo</text>
+<rect x="28" y="352.453125" width="36" height="36" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="311" y="352.453125" width="36" height="36" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="16" y="615.125" width="165.5" height="56" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="193.5" y="615.125" width="165.5" height="56" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="0" y="691.125" width="375" height="183.5" rx="0" fill="#f5f5f5" stroke="#aaa"/>
+<text x="16" y="39.75" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#222">FitMate.</text>
+<text x="16" y="117.88" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#222">Find a partner</text>
+<text x="36" y="440.745" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#222">Ella, 31</text>
+<text x="36" y="500.935" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">I work out after work and on weekends.</text>
+<text x="36" y="527.565" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Northside Fitness London · 2 Fitness Street</text>
+<text x="36" y="561.565" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Thu 12:00–13:00</text>
+<text x="151.359375" y="561.565" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Sun 12:00–13:00</text>
+<text x="81.75" y="649.045" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Skip</text>
+<text x="260.0" y="649.045" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Like</text>
+<text x="16" y="752.005" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#222">FitMate.</text>
+<text x="16" y="785.935" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">Your goals. Your fitness community.</text>
+<text x="16" y="827.935" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">© 2026 FitMate</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#ededed" stroke="#ededed"/>
+<rect x="16" y="16" width="343" height="359.375" rx="6" fill="white" stroke="#555"/>
+<line x1="310" y1="53" x2="322" y2="65" stroke="#555"/>
+<line x1="322" y1="53" x2="310" y2="65" stroke="#555"/>
+<rect x="294" y="37" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<text x="37" y="62.26443548387097" font-family="Arial,sans-serif" font-size="22.717741935483872" font-weight="700" fill="#222">Reviews · George</text>
+<text x="155" y="122.78294520547945" font-family="Arial,sans-serif" font-size="15.842465753424657" font-weight="700" fill="#222">4.5 · 2</text>
+<text x="155" y="142.58602739726027" font-family="Arial,sans-serif" font-size="15.842465753424657" font-weight="700" fill="#222">reviews</text>
+<text x="37" y="172.92" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Olivia</text>
+<text x="37" y="202.92" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#222">A patient trainer who helped me start</text>
+<text x="37" y="222.92" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#222">exercising with confidence.</text>
+<text x="37" y="287.1075" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">James</text>
+<text x="37" y="317.1075" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#222">Explained exercise technique clearly and</text>
+<text x="37" y="337.1075" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#222">created a suitable training plan.</text>
+<line x1="310" y1="53" x2="322" y2="65" stroke="#555"/>
+<line x1="322" y1="53" x2="310" y2="65" stroke="#555"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="1425" height="89" rx="0" fill="#f5f5f5" stroke="#aaa"/>
+<rect x="1195.46875" y="20" width="117.03125" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="489.3999938964844" y="187.79367065429688" width="446.1999816894531" height="594.92822265625" rx="5" fill="white" stroke="#999"/>
+<rect x="489.3999938964844" y="187.79367065429688" width="446.1999816894531" height="594.92822265625" rx="3" fill="#f5f5f5" stroke="#aaa"/>
+<line x1="489.3999938964844" y1="187.79367065429688" x2="935.5999755859375" y2="782.7218933105469" stroke="#aaa"/>
+<line x1="935.5999755859375" y1="187.79367065429688" x2="489.3999938964844" y2="782.7218933105469" stroke="#aaa"/>
+<text x="693.7499847412109" y="490.4377819824219" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#222">Photo</text>
+<rect x="501.03997802734375" y="467.7902526855469" width="34.9200439453125" height="34.91998291015625" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="889.0400390625" y="467.7902526855469" width="34.919921875" height="34.91998291015625" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="482.5" y="791.921875" width="224" height="56" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="718.5" y="791.921875" width="224" height="56" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="0" y="871.921875" width="1425" height="141.5" rx="0" fill="#f5f5f5" stroke="#aaa"/>
+<text x="112.5" y="45.75" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#222">FitMate.</text>
+<text x="279.875" y="32.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Home</text>
+<text x="389.53125" y="32.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Partners</text>
+<text x="517.953125" y="32.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Matches</text>
+<text x="646.5" y="32.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Trainers</text>
+<text x="1052.359375" y="32.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">My profile</text>
+<text x="1228.484375" y="49.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Log out</text>
+<text x="482.5" y="137.36" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#222">Find a partner</text>
+<text x="508.7999877929687" y="629.7719775390625" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#222">Ella, 31</text>
+<text x="508.7999877929687" y="687.8169580078124" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">I work out after work and on weekends.</text>
+<text x="508.7999877929687" y="713.6220068359376" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Northside Fitness London · 2 Fitness Street</text>
+<text x="763.28857421875" y="713.6220068359376" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Thu 12:00–13:00</text>
+<text x="508.7999877929687" y="746.6019873046876" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#222">Sun 12:00–13:00</text>
+<text x="577.5" y="825.841875" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Skip</text>
+<text x="814.25" y="825.841875" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Like</text>
+<text x="112.5" y="932.801875" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#222">FitMate.</text>
+<text x="112.5" y="966.731875" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">Your goals. Your fitness community.</text>
+<text x="1220.53125" y="944.981875" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#222">© 2026 FitMate</text>
+</svg>

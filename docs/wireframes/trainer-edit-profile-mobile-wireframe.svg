@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#ededed" stroke="#ededed"/>
+<rect x="16" y="16" width="328" height="1825" rx="6" fill="white" stroke="#555"/>
+<line x1="295" y1="53" x2="307" y2="65" stroke="#555"/>
+<line x1="307" y1="53" x2="295" y2="65" stroke="#555"/>
+<rect x="279" y="37" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="37" y="173" width="286" height="48" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="263" width="286" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="37" y="353" width="286" height="48" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="443" width="286" height="100" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="585" width="286" height="100" rx="3" fill="white" stroke="#777"/>
+<rect x="37" y="780" width="286" height="48" rx="3" fill="white" stroke="#777"/>
+<text x="37" y="63.14153614457831" font-family="Arial,sans-serif" font-size="23.72590361445783" font-weight="700" fill="#222">Edit profile</text>
+<text x="37" y="122.92" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Your profile</text>
+<text x="37" y="158.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">First name</text>
+<text x="37" y="248.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Gender</text>
+<text x="166.25" y="292.18" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#222">Man</text>
+<text x="37" y="338.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Coaching experience (years)</text>
+<text x="37" y="428.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">Education &amp; qualifications</text>
+<text x="37" y="570.31" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#222">About you (optional)</text>
+<text x="37" y="755.92" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#222">Your specializations (optional)</text>
+<line x1="295" y1="53" x2="307" y2="65" stroke="#555"/>
+<line x1="307" y1="53" x2="295" y2="65" stroke="#555"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#ededed" stroke="#ededed"/>
+<rect x="16" y="16" width="343" height="279.5625" rx="6" fill="white" stroke="#555"/>
+<line x1="310" y1="53" x2="322" y2="65" stroke="#555"/>
+<line x1="322" y1="53" x2="310" y2="65" stroke="#555"/>
+<rect x="294" y="37" width="44" height="44" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="102.203125" y="226.5625" width="97.25" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<rect x="211.453125" y="226.5625" width="126.546875" height="48" rx="4" fill="#f0f0f0" stroke="#888"/>
+<text x="37" y="63.334299610894945" font-family="Arial,sans-serif" font-size="23.947470817120625" font-weight="700" fill="#222">Delete</text>
+<text x="37" y="93.26863813229572" font-family="Arial,sans-serif" font-size="23.947470817120625" font-weight="700" fill="#222">gym</text>
+<text x="82.359375" y="122.18" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Central Fitness London</text>
+<text x="127.578125" y="255.7425" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Cancel</text>
+<text x="236.9765625" y="255.7425" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#222">Delete gym</text>
+<line x1="310" y1="53" x2="322" y2="65" stroke="#555"/>
+<line x1="322" y1="53" x2="310" y2="65" stroke="#555"/>
+</svg>
