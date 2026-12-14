@@ -1,7 +1,6 @@
 .env
 .gocache
 .gomodcache
-go.sum
 .DS_Store
 node_modules/
 dist/
