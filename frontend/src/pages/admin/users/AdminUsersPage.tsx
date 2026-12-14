@@ -33,7 +33,7 @@ export function AdminUsersPage() {
         </button>
       </div>
 
-      {notice && <p className={formStyles.success} role="status">{notice}</p>}
+      {notice && <p className={formStyles.success}>{notice}</p>}
 
       <section className={styles.card}>
         {users.errorMessage && (
@@ -54,7 +54,7 @@ export function AdminUsersPage() {
             {data.users.length === 0 ? (
               <p className={formStyles.help}>No users yet.</p>
             ) : (
-              <ul className={styles.list} aria-busy={users.isLoading}>
+              <ul className={`${styles.list} ${users.isLoading ? styles.loading : ''}`}>
                 {data.users.map((user) => {
                   const isAdmin = user.role_name === 'administrator';
                   return (

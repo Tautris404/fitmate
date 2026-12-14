@@ -50,7 +50,6 @@ export function GymPicker(props: Props) {
       <label className={styles.field}>
         <input
           type="search"
-          aria-label="Search gyms"
           value={gymSearch}
           onChange={(event) => setGymSearch(event.target.value)}
           placeholder="Search by gym, city or address"

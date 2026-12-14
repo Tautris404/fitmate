@@ -31,15 +31,13 @@ export function TimePicker({ id, name, label, defaultValue = '18:00', disabled }
     });
   }, [isOpen]);
 
-  function renderColumn(items: string[], current: string, onPick: (item: string) => void, unit: string) {
+  function renderColumn(items: string[], current: string, onPick: (item: string) => void) {
     return (
-      <div className={styles.timeColumn} role="listbox" aria-label={unit}>
+      <div className={styles.timeColumn}>
         {items.map((item) => (
           <button
             key={item}
             type="button"
-            role="option"
-            aria-selected={item === current}
             className={`${styles.timeOption} ${item === current ? styles.selected : ''}`}
             onClick={() => onPick(item)}
           >
@@ -66,7 +64,7 @@ export function TimePicker({ id, name, label, defaultValue = '18:00', disabled }
       </button>
       {isOpen && (
         <div ref={popupRef} className={styles.timePopup}>
-          {renderColumn(hours, hour, (nextHour) => setValue(`${nextHour}:${minute}`), 'Hours')}
+          {renderColumn(hours, hour, (nextHour) => setValue(`${nextHour}:${minute}`))}
           {renderColumn(
             minutes,
             minute,
@@ -74,7 +72,6 @@ export function TimePicker({ id, name, label, defaultValue = '18:00', disabled }
               setValue(`${hour}:${nextMinute}`);
               setIsOpen(false);
             },
-            'Minutes',
           )}
         </div>
       )}

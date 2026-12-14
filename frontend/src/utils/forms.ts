@@ -5,7 +5,6 @@ function getFieldLabel(form: HTMLFormElement, field: FormField) {
     field.dataset.fieldLabel ||
     field.closest('label')?.querySelector('span')?.textContent ||
     (field.id ? form.querySelector(`label[for="${field.id}"]`)?.textContent : '') ||
-    field.getAttribute('aria-label') ||
     field.name;
   return label.trim();
 }

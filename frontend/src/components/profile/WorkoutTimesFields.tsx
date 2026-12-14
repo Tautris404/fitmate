@@ -23,7 +23,6 @@ export function WorkoutTimesFields({ times }: { times: WorkoutTime[] }) {
         <button
           className={styles.secondaryButton}
           type="button"
-          aria-label="Add workout time"
           onClick={addTime}
         >
           Add
@@ -54,7 +53,6 @@ export function WorkoutTimesFields({ times }: { times: WorkoutTime[] }) {
           <button
             type="button"
             className={`${styles.secondaryButton} ${styles.dangerButton} ${styles.iconButton}`}
-            aria-label="Remove workout time"
             title="Remove workout time"
             onClick={() => setRows(rows.filter((item) => item.id !== row.id))}
           >

@@ -31,7 +31,6 @@ export function TrainerProfileModal({ trainer, onClose, onReviews }: Props) {
               <button
                 type="button"
                 className={`${styles.photoNav} ${styles.previous}`}
-                aria-label="Previous photo"
                 disabled={photoIndex === 0}
                 onClick={() => setPhotoIndex(photoIndex - 1)}
               >
@@ -40,7 +39,6 @@ export function TrainerProfileModal({ trainer, onClose, onReviews }: Props) {
               <button
                 type="button"
                 className={`${styles.photoNav} ${styles.next}`}
-                aria-label="Next photo"
                 disabled={photoIndex === trainer.images.length - 1}
                 onClick={() => setPhotoIndex(photoIndex + 1)}
               >

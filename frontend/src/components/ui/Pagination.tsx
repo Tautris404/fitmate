@@ -32,7 +32,6 @@ export function Pagination({ page, totalPages, disabled, onChange }: Props) {
       <button
         type="button"
         className={`${formStyles.secondaryButton} ${formStyles.iconButton}`}
-        aria-label="Previous page"
         disabled={disabled || page <= 1}
         onClick={() => onChange(page - 1)}
       >
@@ -45,7 +44,6 @@ export function Pagination({ page, totalPages, disabled, onChange }: Props) {
         inputMode="numeric"
         min={1}
         max={lastPage}
-        aria-label="Page number"
         value={draft}
         disabled={disabled}
         onChange={(event) => setDraft(event.target.value)}
@@ -62,7 +60,6 @@ export function Pagination({ page, totalPages, disabled, onChange }: Props) {
       <button
         type="button"
         className={`${formStyles.secondaryButton} ${formStyles.iconButton}`}
-        aria-label="Next page"
         disabled={disabled || page >= lastPage}
         onClick={() => onChange(page + 1)}
       >

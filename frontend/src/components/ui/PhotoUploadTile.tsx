@@ -27,7 +27,6 @@ export function PhotoUploadTile({ title, preview, disabled, onChange, onRemove }
         <button
           type="button"
           className={styles.photoRemove}
-          aria-label="Remove photo"
           disabled={disabled}
           onClick={onRemove}
         >

@@ -68,7 +68,7 @@ function TrainersBrowser({ canReview }: { canReview: boolean }) {
 
       {!trainers.errorMessage && data && data.trainers.length > 0 && (
         <>
-          <ul className={styles.grid} aria-busy={trainers.isLoading}>
+          <ul className={`${styles.grid} ${trainers.isLoading ? styles.loading : ''}`}>
             {data.trainers.map((trainer) => (
               <TrainerCard
                 key={trainer.id}

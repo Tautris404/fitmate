@@ -31,7 +31,6 @@ export function PhotoManager({ images, isSaving, onAdd, onRemove }: Props) {
             <button
               type="button"
               className={styles.photoRemove}
-              aria-label="Remove photo"
               disabled={isSaving}
               onClick={() => onRemove(image.id)}
             >

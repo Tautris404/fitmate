@@ -30,7 +30,7 @@ export function AdminGymsPage() {
         </button>
       </div>
 
-      {notice && <p className={formStyles.success} role="status">{notice}</p>}
+      {notice && <p className={formStyles.success}>{notice}</p>}
 
       <section className={styles.card}>
         {gyms.errorMessage && (
@@ -51,7 +51,7 @@ export function AdminGymsPage() {
             {gyms.total === 0 ? (
               <p className={formStyles.help}>No gyms yet.</p>
             ) : (
-              <ul className={styles.list} aria-busy={gyms.isLoading}>
+              <ul className={`${styles.list} ${gyms.isLoading ? styles.loading : ''}`}>
                 {gyms.pageItems.map((gym) => (
                   <li key={gym.id} className={styles.row}>
                     <div className={styles.identity}>

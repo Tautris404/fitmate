@@ -24,7 +24,6 @@ export function PhotoCard({ images, title, details, bio, tags = [], className = 
   return (
     <article
       className={`${styles.card} ${onOpen ? styles.clickable : ''} ${className}`}
-      aria-label={title}
       onClick={onOpen ? (event) => {
         if (!(event.target as Element).closest('button, a')) onOpen();
       } : undefined}
@@ -45,7 +44,6 @@ export function PhotoCard({ images, title, details, bio, tags = [], className = 
           <button
             type="button"
             className={`${styles.photoNav} ${styles.photoPrev}`}
-            aria-label="Previous photo"
             disabled={photoIndex === 0}
             onClick={() => setPhotoIndex(photoIndex - 1)}
           >
@@ -54,7 +52,6 @@ export function PhotoCard({ images, title, details, bio, tags = [], className = 
           <button
             type="button"
             className={`${styles.photoNav} ${styles.photoNext}`}
-            aria-label="Next photo"
             disabled={photoIndex === images.length - 1}
             onClick={() => setPhotoIndex(photoIndex + 1)}
           >

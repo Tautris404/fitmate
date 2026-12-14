@@ -46,7 +46,6 @@ export function TrainerCard({ trainer, canReview, isLiking, onOpen, onReviews, o
             type="button"
             className={`${trainer.liked ? formStyles.secondaryButton : formStyles.submit} ${trainer.liked ? styles.liked : ''}`}
             disabled={trainer.liked || isLiking}
-            aria-pressed={trainer.liked}
             onClick={onLike}
           >
             <Icon name="heart" width="18" height="18" fill={trainer.liked ? 'currentColor' : 'none'} />

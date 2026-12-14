@@ -10,7 +10,7 @@ export function FormError({ message }: { message: string }) {
 
   if (!message) return null;
   return (
-    <p key={message} ref={element} className={styles.error} role="alert">
+    <p key={message} ref={element} className={styles.error}>
       {message}
     </p>
   );

@@ -53,7 +53,6 @@ export function SpecializationPicker({ defaultSelectedIds = [], onError }: Props
       <label className={styles.field}>
         <input
           type="search"
-          aria-label="Search specializations"
           placeholder="Search specializations"
           value={search}
           onChange={(event) => setSearch(event.target.value)}

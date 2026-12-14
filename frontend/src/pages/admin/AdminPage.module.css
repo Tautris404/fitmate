@@ -33,7 +33,7 @@
   padding: 0;
   list-style: none;
 }
-.list[aria-busy='true'] {
+.loading {
   opacity: 0.65;
 }
 .row {
