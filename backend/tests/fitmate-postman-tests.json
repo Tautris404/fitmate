@@ -2199,6 +2199,47 @@
       ]
     },
     {
+      "name": "41a - A one-sided like is not a match: /matches",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/matches",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "  const matches = pm.response.json();",
+              "  pm.test(\"Matches are an array without messages or private fields\", () => {",
+              "    pm.expect(matches).to.be.an(\"array\");",
+              "    matches.forEach(match => {",
+              "      pm.expect(match).to.have.all.keys(\"id\", \"type\", \"created_at\", \"partner\");",
+              "      pm.expect(match.partner).to.have.all.keys(\"id\", \"first_name\", \"bio\", \"role\", \"age\", \"images\");",
+              "      pm.expect(match.partner.images).to.be.an(\"array\");",
+              "    });",
+              "  });",
+              "  pm.test(\"No mutual matches yet\", () => pm.expect(matches.filter(match => match.type === \"match\")).to.deep.eql([]));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "42 - Second athlete likes first athlete - match: /swipes",
       "request": {
         "method": "POST",
@@ -2242,6 +2283,140 @@
               "    pm.expect(data).to.deep.eql({message: \"swipe created successfully\", match: true});",
               "  });",
               "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "42a - First athlete reads mutual matches: /matches",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/matches",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{first_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "  const matches = pm.response.json();",
+              "  pm.test(\"Matches are an array without messages or private fields\", () => {",
+              "    pm.expect(matches).to.be.an(\"array\");",
+              "    matches.forEach(match => {",
+              "      pm.expect(match).to.have.all.keys(\"id\", \"type\", \"created_at\", \"partner\");",
+              "      pm.expect(match.partner).to.have.all.keys(\"id\", \"first_name\", \"bio\", \"role\", \"age\", \"images\");",
+              "      pm.expect(match.partner.images).to.be.an(\"array\");",
+              "    });",
+              "  });",
+              "  pm.test(\"The other participant is returned\", () => pm.expect(matches.map(match => match.partner.id)).to.include(Number(pm.collectionVariables.get(\"second_athlete_id\"))));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "42b - Second athlete reads mutual matches: /matches",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/matches",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{second_athlete_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "if (pm.response.code === 200) {",
+              "  const matches = pm.response.json();",
+              "  pm.test(\"Matches are an array without messages or private fields\", () => {",
+              "    pm.expect(matches).to.be.an(\"array\");",
+              "    matches.forEach(match => {",
+              "      pm.expect(match).to.have.all.keys(\"id\", \"type\", \"created_at\", \"partner\");",
+              "      pm.expect(match.partner).to.have.all.keys(\"id\", \"first_name\", \"bio\", \"role\", \"age\", \"images\");",
+              "      pm.expect(match.partner.images).to.be.an(\"array\");",
+              "    });",
+              "  });",
+              "  pm.test(\"The other participant is returned\", () => pm.expect(matches.map(match => match.partner.id)).to.include(Number(pm.collectionVariables.get(\"first_athlete_id\"))));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "42c - Matches require authentication: /matches",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/matches",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "42d - Trainer reads own connections: /matches",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/matches",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{trainer_access_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Trainer connections are an array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
             ]
           }
         }

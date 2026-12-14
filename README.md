@@ -145,6 +145,7 @@ frontend/
         register/           # Registration page and its logic
       home/
       partners/
+      matches/              # Mutual matches page and loading hook
       profile/
       trainers/
     services/               # HTTP calls and response handling
@@ -180,6 +181,8 @@ npm run build
 ```
 
 API requests can be checked with the Postman collection described below. Keep `backend/tests/fixtures/profile.png`: the collection uses it for image uploads.
+
+Athletes and trainers can open `/matches` from the header. Authenticated `GET /matches` returns only `match` and `trainer` chats where the current user is a participant, with the other participant's public summary and photos, newest first. The response includes the chat type and partner role; trainer age is null. Messages are excluded.
 
 ## API Documentation
 

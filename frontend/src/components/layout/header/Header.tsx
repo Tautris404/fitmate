@@ -7,8 +7,13 @@ import styles from './Header.module.css';
 // Only pages that exist. Administrators also get their management pages.
 const homeLink = { label: 'Home', icon: 'home', to: '/' } as const;
 const trainersLink = { label: 'Trainers', icon: 'dumbbell', to: '/trainers' } as const;
-const athleteLinks = [{ label: 'Partners', icon: 'heart', to: '/partners' }, trainersLink] as const;
-const trainerLinks = [trainersLink] as const;
+const matchesLink = { label: 'Matches', icon: 'people', to: '/matches' } as const;
+const athleteLinks = [
+  { label: 'Partners', icon: 'heart', to: '/partners' },
+  matchesLink,
+  trainersLink,
+] as const;
+const trainerLinks = [matchesLink, trainersLink] as const;
 const adminLinks = [
   { label: 'Users', icon: 'people', to: '/users' },
   { label: 'Gyms', icon: 'dumbbell', to: '/gyms' },

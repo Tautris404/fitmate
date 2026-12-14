@@ -112,6 +112,7 @@ function PartnersBrowser() {
             <button type="button" className={formStyles.submit} onClick={partners.closeMatch}>
               Keep browsing
             </button>
+            <Link className={formStyles.secondaryButton} to="/matches">View matches</Link>
           </div>
         </Modal>
       )}

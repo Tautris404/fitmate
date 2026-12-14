@@ -3,7 +3,7 @@ info:
   title: FitMate API
   version: 1.0.0
   description: |-
-    Contract for the currently implemented Go backend: all 31 registered API operations, plus public image GET/HEAD operations.
+    Contract for the currently implemented Go backend: all 32 registered API operations, plus public image GET/HEAD operations.
 
     JWT role_id values: 1 = athlete (athlete), 2 = trainer (trainer), 3 = administrator (administrator). Protected operations use Authorization: Bearer <access_token>. Role restrictions are stated per operation and in x-roles. Middleware validates the HS256 signature and expiry, but does not check refresh tokens or account existence.
 
@@ -29,10 +29,73 @@ tags:
   - name: Trainers
   - name: Reviews
   - name: Swipes
+  - name: Matches
   - name: Uploads
 security:
   - bearerAuth: []
 paths:
+  /matches:
+    get:
+      tags:
+        - Matches
+      summary: Get the current user's matches and trainer connections
+      description: Returns match and trainer chats where the authenticated athlete or trainer is either participant. Each item contains the chat ID, type, creation time and the other participant's public profile summary. Newest connections appear first. Trainer age is null. No messages, email addresses or password data are returned. Empty results are an empty array.
+      operationId: getMatches
+      x-roles:
+        - athlete
+        - trainer
+      responses:
+        '200':
+          description: The user's matches and trainer connections.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, type, created_at, partner]
+                  properties:
+                    id:
+                      type: integer
+                      description: ID of the match chat.
+                    type:
+                      type: string
+                      enum: [match, trainer]
+                    created_at:
+                      type: string
+                      format: date-time
+                    partner:
+                      type: object
+                      required: [id, first_name, bio, role, age, images]
+                      properties:
+                        id:
+                          type: integer
+                        first_name:
+                          type: string
+                        bio:
+                          type: string
+                        role:
+                          type: string
+                          enum: [athlete, trainer]
+                        age:
+                          type: integer
+                          nullable: true
+                        images:
+                          type: array
+                          items:
+                            type: object
+                            required: [id, image_url]
+                            properties:
+                              id:
+                                type: integer
+                              image_url:
+                                type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
   /specializations:
     get:
       tags:

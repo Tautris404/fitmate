@@ -55,6 +55,10 @@ func main() {
 	swipesService := services.NewSwipesService(swipesRepository)
 	swipesHandler := handlers.NewSwipesHandler(swipesService)
 
+	matchesRepository := repositories.NewMatchesRepository(db)
+	matchesService := services.NewMatchesService(matchesRepository)
+	matchesHandler := handlers.NewMatchesHandler(matchesService)
+
 	gymsRepository := repositories.NewGymsRepository(db)
 	gymsService := services.NewGymsService(gymsRepository)
 	gymsHandler := handlers.NewGymsHandler(gymsService)
@@ -76,6 +80,7 @@ func main() {
 	routes.RegisterUsersRoutes(mux, usersHandler, authMiddleware)
 	routes.RegisterAthletesRoutes(mux, athletesHandler, authMiddleware)
 	routes.RegisterSwipesRoutes(mux, swipesHandler, authMiddleware)
+	routes.RegisterMatchesRoutes(mux, matchesHandler, authMiddleware)
 	routes.RegisterGymsRoutes(mux, gymsHandler, authMiddleware)
 	routes.RegisterSpecializationsRoutes(mux, specializationsHandler)
 	routes.RegisterTrainersRoutes(mux, trainersHandler, authMiddleware)
